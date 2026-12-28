@@ -1,126 +1,173 @@
+<a id="top"></a>
+
 <div align="center">
 
-<img src="Ethio%20Birr%20Tracker%20Logo.png" alt="Birr Tracker Logo" width="150" />
+<img src="Ethio%20Birr%20Tracker%20Logo.png" alt="Birr Tracker — Offline Ethiopian Birr (ETB) Expense Tracker and Small Business Manager Logo" width="160" />
 
-# Birr Tracker 🇪🇹
+# 🇪🇹 Birr Tracker (`ETB`)
 
-### Offline-first Ethiopian Birr (`ETB`) personal finance, budgeting, and small-business tracker
+### **Offline-First Ethiopian Birr Personal Finance, Budgeting & Small Business Manager**
 
-*Track every Birr on your own device — fast, private, and built for everyday life in Ethiopia.*  
-*በኢትዮጵያ ብር ገቢዎን፣ ወጪዎንና ንግድዎን ያለ ኢንተርኔት በቀላሉ ይቆጣጠሩ።*
+*Track daily income, Telebirr & CBE expenses, Equb/Edir contributions, savings goals, inventory, and customer debts — 100% offline on your device.*  
+*በኢትዮጵያ ብር (`ETB`) ገቢዎን፣ ወጪዎን፣ ቁጠባዎንና የንግድ ሂሳብዎን ያለ ኢንተርኔት በቀላሉ ይቆጣጠሩ።*
 
 <p>
-  <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://addex12.github.io/Birr-Tracker/"><img src="https://img.shields.io/badge/Try_PWA-Live_Demo-0b7a3e?style=flat&logo=googlechrome&logoColor=white" alt="Try Live PWA" /></a>
-  <img src="https://img.shields.io/badge/Platforms-PWA%20%7C%20Android%20%7C%20Expo-1d4ed8" alt="Platforms" />
-  <img src="https://img.shields.io/badge/Languages-English%20%7C%20%E1%8A%A0%E1%88%9B%E1%88%AD%E1%8A%9B-f2b705" alt="Languages: English and Amharic" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
-  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg" alt="Contributor Covenant" /></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml/badge.svg" alt="CI Build Status" /></a>
+  <a href="https://addex12.github.io/Birr-Tracker/"><img src="https://img.shields.io/badge/🚀_Try_Live_PWA-Launch_App-0b7a3e?style=for-the-badge" alt="Try Live Birr Tracker PWA" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/stargazers"><img src="https://img.shields.io/github/stars/addex12/Birr-Tracker?style=for-the-badge&color=f2b705" alt="GitHub Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="#-why-birr-tracker">Why Birr Tracker</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-try-it-now">Try It Now</a> •
-  <a href="#-platforms-included">Platforms</a> •
-  <a href="#-architecture">Architecture</a> •
+  <img src="https://img.shields.io/badge/Currency-ETB_(Birr)-0b7a3e?style=flat-square" alt="Ethiopian Birr ETB" />
+  <img src="https://img.shields.io/badge/Languages-English_%7C_%E1%8A%A0%E1%88%9B%E1%88%AD%E1%8A%9B-f2b705?style=flat-square" alt="English and Amharic" />
+  <img src="https://img.shields.io/badge/Offline--First-100%25_Local-0f766e?style=flat-square" alt="100% Offline First" />
+  <img src="https://img.shields.io/badge/PWA-Installable-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="Progressive Web App" />
+  <img src="https://img.shields.io/badge/Android-Gradle_%26_Expo-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android App" />
+  <img src="https://img.shields.io/badge/React_Native-Expo_53-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo React Native" />
+  <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/SQLite-Local_DB-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+  <a href="https://github.com/addex12/Birr-Tracker/issues"><img src="https://img.shields.io/github/issues/addex12/Birr-Tracker?style=flat-square" alt="Open Issues" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/commits/main"><img src="https://img.shields.io/github/last-commit/addex12/Birr-Tracker?style=flat-square" alt="Last Commit" /></a>
+</p>
+
+<p>
+  <a href="#-welcome--why-birr-tracker">Overview</a> •
+  <a href="#-choose-your-version">Choose Your App</a> •
+  <a href="#-built-for-ethiopia">Ethiopian Features</a> •
+  <a href="#-try-it-in-10-seconds">Quick Start</a> •
+  <a href="#-interactive-explorers">Interactive Explorers</a> •
+  <a href="#-architecture--data-flow">Architecture</a> •
   <a href="#-faq">FAQ</a> •
-  <a href="#-contributing">Contributing</a>
+  <a href="#-contributing--community">Contributing</a>
+</p>
+
+<p>
+  <a href="https://github.com/addex12/Birr-Tracker/issues/new?template=bug_report.yml"><img src="https://img.shields.io/badge/🐛_Report_Bug-d64545?style=flat-square" alt="Report a Bug" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/issues/new?template=feature_request.yml"><img src="https://img.shields.io/badge/✨_Request_Feature-2563eb?style=flat-square" alt="Request a Feature" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/issues/new?template=question_feedback.yml"><img src="https://img.shields.io/badge/💬_Ask_or_Translate-0d9488?style=flat-square" alt="Ask a Question or Help Translate" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/🤝_PRs_Welcome-16a34a?style=flat-square" alt="PRs Welcome" /></a>
 </p>
 
 </div>
 
 ---
 
-## 👋 Welcome!
-
-**Birr Tracker** is a privacy-first, offline-first toolkit designed specifically for tracking **Ethiopian Birr (`ETB`)** finances—from everyday personal expenses and *Equb / Edir* contributions to full small-business sales, inventory, and customer/supplier debt ledgers.
-
-> **100% Local & Private:** No account creation, no sign-in walls, and no hidden cloud sync. Your financial records stay strictly on your device unless *you* choose to export or share a backup.
+> [!NOTE]
+> **Privacy & Offline Guarantee:** **Birr Tracker** requires **zero sign-in**, **zero internet access**, and **zero cloud servers**. Every Ethiopian Birr (`ETB`) transaction, inventory item, customer credit, and budget stays strictly on your phone or computer unless *you* choose to export a JSON, CSV, or PDF backup.
 
 ---
 
-## 💡 Why Birr Tracker?
+## 👋 Welcome & Why Birr Tracker?
 
-Most finance apps assume constant internet access, foreign currencies, and Western categories. **Birr Tracker** is built around how money actually moves in Ethiopia:
+Managing money in Ethiopia comes with unique daily realities—juggling **Cash**, **Telebirr**, **CBE**, **CBE Birr**, **Awash**, **Dashen**, and **Abyssinia**, tracking **Equb / Edir** payments, switching between the **Gregorian and Ethiopian calendars** (*Meskerem*–*Pagume*), and running small shops where internet connections aren't always reliable.
 
-- 🏦 **Ethiopian Accounts Ready:** Pre-configured with **Cash**, **CBE**, **Telebirr**, **CBE Birr**, **Awash**, **Dashen**, **Abyssinia**, and custom accounts.
-- 📅 **Ethiopian Calendar Support:** Automatically converts dates to the **Ethiopian Calendar** (*Meskerem* through *Pagume*) across summaries and CSV exports.
-- 🍲 **Everyday Ethiopian Categories:** Includes *Food & Injera*, *Coffee & Café*, *Transport (Taxi/Bajaj)*, *Equb / Edir*, *Church / Mosque / Gifts*, *Airtime & Data*, and *Family Support*.
-- 🏪 **Grows With Your Business:** Includes **Ethiopian Small Business Manager** (`services/web/`) with **English & Amharic (`አማርኛ`)** support, SQLite persistence, inventory tracking, and PDF receipts.
+**Birr Tracker** brings together a **personal finance PWA**, a **standalone single-file web tracker**, a **native Android app**, and an **Expo + SQLite Ethiopian Small Business Manager**—all purpose-built for **Ethiopia (`ETB`)** and **English / Amharic (`አማርኛ`)** workflows.
 
----
-
-## ✨ Features
-
-| Area | What You Get |
-| --- | --- |
-| **💸 Daily Tracking** | Fast income, expense, and account-to-account transfer logging with tags, notes, and filters. |
-| **📊 Interactive Charts** | Touch-friendly SVG charts for spending breakdowns, 6-month trends, net worth, and cash flow. |
-| **🎯 Budgets & Alerts** | Per-category monthly budgets, configurable alert thresholds (default 80%), savings goals, and protected reserves. |
-| **🔁 Smart Insights** | Automatic recurring payment detection, monthly summaries, and an interactive **Home & Loan Planner**. |
-| **📅 Dual Calendar** | Seamless Gregorian + Ethiopian date conversion (`Meskerem`–`Pagume`) inside summaries and exports. |
-| **🏪 Small Business Suite** | Sales, purchases, product stock adjustments, customer & supplier debt ledgers, and Profit & Loss reports. |
-| **🧾 Backups & Exports** | One-tap JSON backup/restore, shareable PDF receipts & P&L reports, and UTF-8 CSV exports. |
-| **🌗 Adaptive Theme** | Clean light and dark modes with mobile-friendly bottom navigation and installable PWA shortcuts. |
+> [!TIP]
+> **New here?** You don't need to install developer tools just to try it!
+> - 👉 Launch the **[Live Interactive PWA](https://addex12.github.io/Birr-Tracker/)** in your browser (when GitHub Pages is enabled), **or**
+> - 👉 Download & double-click [`Birr_Tracker.html`](Birr_Tracker.html) to open the full tracker in one standalone file!
 
 ---
 
-## 🚀 Try It Now
+## 🎯 Who Is Birr Tracker For?
 
-Choose whichever setup fits you best—expand any section below for step-by-step instructions:
+| User | Recommended Version | Key Wins |
+| --- | --- | --- |
+| **👤 Individuals & Families** | `birr-tracker-pwa/` or `Birr_Tracker.html` | Track daily ETB expenses, *Equb/Edir*, budgets, savings goals, and recurring bills offline. |
+| **🏡 Home & Car Planners** | `birr-tracker-pwa/` (**Home plan** tab) | Model Ethiopian house loans, LTV%, bank/legal fees, emergency reserves, and cash flow interactively. |
+| **📱 Android Users** | `BirrTrackerAndroid/` | Get native Android backup saving to `Downloads`, Google Drive share sheet, PDF print, and reminders. |
+| **🏪 Shop Owners & SMEs** | `services/web/` (**Small Business Manager**) | Manage sales, purchases, stock levels, customer & supplier debts, P&L PDFs, and **Amharic (`አማርኛ`)** UI. |
+
+---
+
+## 📱 Choose Your Version
+
+Compare every component included in this repository before picking your setup:
+
+| Feature | Standalone HTML<br/>[`Birr_Tracker.html`](Birr_Tracker.html) | Offline PWA<br/>[`birr-tracker-pwa/`](birr-tracker-pwa/) | Native Android<br/>[`BirrTrackerAndroid/`](BirrTrackerAndroid/) | Business Manager<br/>[`services/web/`](services/web/) |
+| --- | :---: | :---: | :---: | :---: |
+| **Offline-First Storage** | ✅ `localStorage` | ✅ `localStorage` + SW | ✅ On-device WebView | ✅ Local SQLite DB |
+| **Ethiopian Banks & Mobile Money** | ✅ | ✅ | ✅ | ✅ (`ETB` Ledger) |
+| **Ethiopian Calendar (`Meskerem`–`Pagume`)** | ✅ | ✅ | ✅ | — |
+| **Interactive SVG Charts & Net Worth** | ✅ | ✅ | ✅ | 📊 Profit & Loss |
+| **Budgets, Alerts & Savings Goals** | ✅ | ✅ | ✅ | — |
+| **Home & Loan Planner** | ✅ | ✅ | ✅ | — |
+| **Sales, Purchases & Inventory Stock** | — | — | — | ✅ |
+| **Customer & Supplier Debt Ledgers** | — | — | — | ✅ |
+| **Bilingual UI (English + `አማርኛ`)** | — | — | — | ✅ |
+| **PDF Receipts / Reports** | 🖨️ Browser Print | 🖨️ Browser Print | ✅ `PrintManager` | ✅ `expo-print` PDF |
+| **Native Reminders & Drive Share** | — | — | ✅ `AlarmManager` | ✅ `expo-sharing` |
+| **JSON Backup & Restore** | ✅ | ✅ | ✅ `Downloads` Folder | ✅ Atomic Import/Export |
+
+> [!IMPORTANT]
+> **Upgrading from Personal Tracker to Small Business Manager?**
+> [`services/web/src/backup.ts`](services/web/src/backup.ts) includes validation and preview tooling (`previewRestore`, `restoreBackup`) so you can inspect record counts before replacing local SQLite data—nothing is overwritten silently!
+
+---
+
+## 🇪🇹 Built for Ethiopia
+
+- 🏦 **Ethiopian Accounts Out of the Box:** Pre-loaded with **Cash**, **CBE**, **Telebirr**, **CBE Birr**, **Awash**, **Dashen**, **Abyssinia**, and **Other**, plus custom accounts, opening balances, reconciliation adjustments, and locked reserve pots.
+- 🍲 **Everyday Ethiopian Categories:** *Food & Injera*, *Coffee & Café*, *Transport (Taxi/Bajaj)*, *Rent*, *Electricity & Water*, *Airtime & Data*, *Equb / Edir*, *Church / Mosque / Gifts*, *Education*, *Health*, *Shopping & Clothes*, *Family Support*, *Entertainment*, and *Fees & Charges*.
+- 📅 **Dual Gregorian & Ethiopian Calendar:** Automatically calculates Ethiopian dates (`Meskerem`, `Tikimt`, `Hidar`, `Tahsas`, `Tir`, `Yekatit`, `Megabit`, `Miazia`, `Ginbot`, `Sene`, `Hamle`, `Nehase`, `Pagume`) and exports both in UTF-8 CSV reports for Excel.
+- 🏪 **Bilingual Small Business Manager (`EN` / `አማርኛ`):** Switch seamlessly between **English** and **Amharic** across Dashboard, Sales (`ሽያጭ`), Purchases (`ግዢ`), Inventory (`እቃ ክምችት`), Debts (`ዕዳዎች`), Expenses (`ወጪዎች`), and Reports (`ሪፖርቶች`).
+- 🌗 **Light & Dark Themes:** Comfortable day and night modes with mobile-first bottom tab navigation (`Home`, `History`, `Charts`, `Budgets`, `More`).
+
+---
+
+## 🚀 Try It in 10 Seconds
+
+Expand any installation method below to get up and running:
 
 <details open>
-<summary><b>🌐 Option 1: Interactive PWA (Browser / Mobile Install)</b></summary>
+<summary><b>🌐 Method 1: Run or Install the Offline PWA (Recommended)</b></summary>
 
-If GitHub Pages is enabled on this repository, launch the app directly in your browser:
-👉 **[Open Birr Tracker Live PWA](https://addex12.github.io/Birr-Tracker/)** *(works offline after first load!)*
-
-Or run it locally in **10 seconds**:
-
-```bash
-cd birr-tracker-pwa
-python3 -m http.server 8000
-```
-
-Then open **`http://localhost:8000`** in Chrome, Edge, or Safari and tap **Install / Add to Home Screen**.
+1. **Online:** Visit **[addex12.github.io/Birr-Tracker](https://addex12.github.io/Birr-Tracker/)** (once GitHub Pages is enabled in Settings).
+2. **Locally in 10 seconds:**
+   ```bash
+   git clone https://github.com/addex12/Birr-Tracker.git
+   cd "Birr-Tracker/birr-tracker-pwa"
+   python3 -m http.server 8000
+   ```
+3. Open **`http://localhost:8000`** in Chrome, Edge, or Safari and click **Install App / Add to Home Screen**. After the first load, the Service Worker (`sw.js`) caches everything for offline use.
 
 </details>
 
 <details>
-<summary><b>📄 Option 2: Zero-Setup Single HTML File</b></summary>
+<summary><b>📄 Method 2: Open the Single-File Tracker (<code>Birr_Tracker.html</code>)</b></summary>
 
-Want zero servers or installation? Just open [`Birr_Tracker.html`](Birr_Tracker.html) directly in any modern desktop or mobile browser—it runs completely standalone in a single file!
+No Node.js, Python, or web server required:
+1. Download [`Birr_Tracker.html`](Birr_Tracker.html).
+2. Open it in Chrome, Firefox, Edge, or Safari on desktop or mobile.
+3. Start recording transactions right away—your data is saved automatically in browser `localStorage`.
 
 </details>
 
 <details>
-<summary><b>📱 Option 3: Native Android App (<code>BirrTrackerAndroid/</code>)</b></summary>
+<summary><b>📱 Method 3: Build the Native Android App (<code>BirrTrackerAndroid/</code>)</b></summary>
 
-Packages the offline tracker with native Android capabilities (`com.example.birrtracker`):
-- Native saving of JSON backups to your `Downloads` folder (`MediaStore`)
-- Android Share Sheet integration (e.g., send backups to Google Drive)
-- Native Android Print / Save as PDF reports
-- Scheduled reminder notifications (`POST_NOTIFICATIONS`)
-
-**Build from source** *(requires JDK 17 & Android SDK API 34)*:
+**Prerequisites:** JDK 17 and Android SDK (API 34).
 
 ```bash
 cd BirrTrackerAndroid
 ./gradlew assembleDebug
 ```
 
-> 💡 On Windows, run `gradlew.bat assembleDebug`. You can also check the **Releases** page for pre-built APKs (`My-Birr-Tracker.apk`).
+> **Windows users:** Run `gradlew.bat assembleDebug`.  
+> **Native capabilities added by [`MainActivity.java`](BirrTrackerAndroid/app/src/main/java/com/example/birrtracker/MainActivity.java):**
+> - Save JSON backups directly to Android `Downloads` (`my-birr-tracker-backup.json` via `MediaStore`)
+> - Share backups to Google Drive or messaging apps via Android Share Sheet
+> - Print or Save as PDF using Android `PrintManager`
+> - Schedule local bill/savings reminders via `AlarmManager` + `ReminderReceiver`
 
 </details>
 
 <details>
-<summary><b>🏪 Option 4: Ethiopian Small Business Manager (<code>services/web/</code>)</b></summary>
+<summary><b>🏪 Method 4: Run Ethiopian Small Business Manager (<code>services/web/</code>)</b></summary>
 
-An Android-first **React Native + Expo + SQLite** application supporting **English & Amharic (`አማርኛ`)**, inventory, customer/supplier debts, PDF receipts, and legacy Birr Tracker backup imports.
-
-**Run locally** *(requires Node.js 18+ and npm)*:
+**Prerequisites:** Node.js 18+ and npm.
 
 ```bash
 cd services/web
@@ -129,161 +176,311 @@ npm run typecheck
 npm start
 ```
 
-Press `a` in the Expo CLI (or run `npm run android`) to launch on an Android emulator or device.
+Press <kbd>a</kbd> in the Expo terminal (or run `npm run android`) to launch on an Android device or emulator.
+
+</details>
+
+> [!WARNING]
+> **Keep Personal Backups Safe!** Because all financial records stay locally on your device, clearing browser site data or uninstalling the app without exporting a backup will erase local storage. Use **Export JSON** regularly and save a copy to Google Drive or local storage.
+
+---
+
+## 🔍 Interactive Explorers
+
+Click any section below to inspect the real categories, bilingual dictionaries, CSV structure, and SQLite database powering **Birr Tracker**:
+
+<details>
+<summary><b>🏦 Built-In Ethiopian Accounts & Expense/Income Categories</b></summary>
+
+**Default Accounts:**
+`Cash` · `CBE` · `Telebirr` · `CBE Birr` · `Awash` · `Dashen` · `Abyssinia` · `Other` *(plus custom user accounts)*
+
+**Expense Categories (15 Built-In + Custom):**
+| Icon | Category | Icon | Category | Icon | Category |
+| :---: | --- | :---: | --- | :---: | --- |
+| 🍲 | Food & Injera | ☕ | Coffee & Café | 🚕 | Transport (Taxi/Bajaj) |
+| 🏠 | Rent | 💡 | Electricity & Water | 📱 | Airtime & Data |
+| 🤝 | Equb / Edir | 🕊️ | Church / Mosque / Gifts | 🎓 | Education |
+| 💊 | Health | 🛍️ | Shopping & Clothes | 👨‍👩‍👧 | Family Support |
+| 🎉 | Entertainment | 📦 | Other | 🧾 | Fees & Charges |
+
+**Income Categories:**
+`💼 Salary` · `🏪 Business` · `🎁 Gift / Remittance` · `💰 Other income` *(plus custom income categories)*
+
+</details>
+
+<details>
+<summary><b>📅 Dual-Calendar CSV Export Format (Gregorian + Ethiopian Calendar)</b></summary>
+
+Every CSV export includes a UTF-8 BOM (`\uFEFF`) so Excel renders Amharic and special characters cleanly, alongside automatic Ethiopian date conversion:
+
+```csv
+Date,EthiopianDate,Type,Category,Account,To,Amount,Tags,Note
+2026-09-11,Meskerem 1, 2019,expense,"Coffee & Café","Telebirr","",85,"morning","Bunna with team"
+2026-09-12,Meskerem 2, 2019,income,"Business","CBE","",12500,"sales","Weekly shop deposit"
+2026-09-15,Meskerem 5, 2019,transfer,"Transfer","CBE","Telebirr",3000,"topup","Mobile wallet transfer"
+```
+
+</details>
+
+<details>
+<summary><b>🗣️ Bilingual Dictionary Preview (English ↔ አማርኛ in <code>services/web/src/i18n.ts</code>)</b></summary>
+
+| Key | English | አማርኛ (Amharic) |
+| --- | --- | --- |
+| `dashboard` | Dashboard | ዳሽቦርድ |
+| `sales` | Sales | ሽያጭ |
+| `purchases` | Purchases | ግዢ |
+| `inventory` | Inventory | እቃ ክምችት |
+| `debts` | Debts | ዕዳዎች |
+| `expenses` | Expenses | ወጪዎች |
+| `reports` | Reports | ሪፖርቶች |
+| `profit` | Profit | ትርፍ |
+| `receivables` | Receivables | የሚሰበሰብ |
+| `payables` | Payables | የሚከፈል |
+| `backup` | Backup & import | ምትኬ እና ማስገባት |
+| `receipts` | Receipts | ደረሰኞች |
+
+</details>
+
+<details>
+<summary><b>🗄️ Small Business Manager SQLite Schema (Interactive Mermaid ER Diagram)</b></summary>
+
+```mermaid
+erDiagram
+    businesses {
+        int id PK
+        text name
+        text currency "ETB"
+        text language "en | am"
+    }
+    products {
+        int id PK
+        text name
+        real sale_price
+        real purchase_price
+        real stock
+        real reorder_level
+    }
+    customers {
+        int id PK
+        text name
+        text phone
+    }
+    suppliers {
+        int id PK
+        text name
+        text phone
+    }
+    sales {
+        int id PK
+        int customer_id FK
+        text date
+        real total
+        real paid
+    }
+    sale_lines {
+        int id PK
+        int sale_id FK
+        int product_id FK
+        real quantity
+        real unit_price
+        real cost_price
+    }
+    purchases {
+        int id PK
+        int supplier_id FK
+        text date
+        real total
+        real paid
+    }
+    purchase_lines {
+        int id PK
+        int purchase_id FK
+        int product_id FK
+        real quantity
+        real unit_price
+    }
+    expenses {
+        int id PK
+        text date
+        text category
+        real amount
+    }
+    inventory_adjustments {
+        int id PK
+        int product_id FK
+        text date
+        real quantity
+        text reason
+    }
+
+    customers ||--o{ sales : places
+    sales ||--|{ sale_lines : contains
+    products ||--o{ sale_lines : sold_in
+    suppliers ||--o{ purchases : fulfills
+    purchases ||--|{ purchase_lines : contains
+    products ||--o{ purchase_lines : restocked_via
+    products ||--o{ inventory_adjustments : tracks
+```
 
 </details>
 
 ---
 
-## 🧩 Platforms Included
-
-| Component | Path | Tech Stack | Best For |
-| --- | --- | --- | --- |
-| **Progressive Web App** | [`birr-tracker-pwa/`](birr-tracker-pwa/) | Vanilla HTML/CSS/JS, Service Worker, Web Manifest | Instant mobile/desktop install & offline personal finance |
-| **Standalone File** | [`Birr_Tracker.html`](Birr_Tracker.html) | Single-file HTML5 + `localStorage` | Opening anywhere offline without a server |
-| **Android Wrapper** | [`BirrTrackerAndroid/`](BirrTrackerAndroid/) | Java, Android WebView, `AlarmManager`, `PrintManager` | Native APK with Downloads export, Drive share & reminders |
-| **Small Business Manager** | [`services/web/`](services/web/) | TypeScript, React Native, Expo, SQLite, `expo-print` | Shop & SME inventory, sales, purchases, debts & PDF reports |
-| **Shared PWA Assets** | [`app_src/`](app_src/) | HTML, Service Worker, Icons (`192px`, `512px`) | Core web source templates and branding icons |
-
----
-
-## 🗺️ Architecture
+## 🗺️ Architecture & Data Flow
 
 ```mermaid
 flowchart TB
-    User([👤 User in Ethiopia])
+    User(["👤 User in Ethiopia"])
 
-    subgraph Personal["Personal Finance Tracker"]
-        PWA["🌐 PWA / Standalone HTML<br/>birr-tracker-pwa/ & Birr_Tracker.html"]
+    subgraph Personal["💸 Personal Finance Tracker"]
+        PWA["🌐 Offline PWA / Standalone HTML<br/>birr-tracker-pwa/ & Birr_Tracker.html"]
         Local["💾 Browser localStorage +<br/>Service Worker Cache"]
-        Android["📱 Native Android Bridge<br/>BirrTrackerAndroid (Java)"]
+        Android["📱 Native Android Bridge<br/>BirrTrackerAndroid (Java WebView)"]
         PWA --> Local
-        Android -->|"Wraps & adds Print, Share, Alarms"| PWA
+        Android -->|"Adds Downloads Save, Drive Share,<br/>PDF Print & Alarm Reminders"| PWA
     end
 
-    subgraph Business["Ethiopian Small Business Manager"]
-        Expo["🏪 Expo React Native App<br/>services/web/ (EN / አማርኛ)"]
+    subgraph Business["🏪 Ethiopian Small Business Manager"]
+        Expo["📲 Expo React Native App<br/>services/web/ (EN / አማርኛ)"]
         SQLite[("🗄️ Local SQLite DB<br/>Sales, Inventory, Debts, P&L")]
         PDF["🧾 PDF Receipts & P&L<br/>expo-print + expo-sharing"]
         Expo --> SQLite
         Expo --> PDF
     end
 
-    Backup["📦 JSON Backup & Restore<br/>(User-Initiated Export Only)"]
+    Backup["📦 JSON / CSV Backup<br/>(User-Initiated Export Only)"]
 
     User --> Personal
     User --> Business
-    Local -.->|"Export / Import JSON"| Backup
-    Backup -.->|"Compatible Import"| Expo
+    Local -.->|"Export / Restore JSON"| Backup
+    Backup -.->|"Validated Atomic Import"| Expo
 ```
 
----
-
 <details>
-<summary><b>📂 Repository Structure (Click to expand)</b></summary>
+<summary><b>📂 Full Repository Directory Structure</b></summary>
 
 ```text
 .
 ├── .github/
-│   ├── ISSUE_TEMPLATE/       # Bug report, feature request & feedback forms
-│   ├── workflows/            # Automated CI checks & GitHub Pages deployment
-│   ├── CODEOWNERS            # Repository maintainer assignment
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── dependabot.yml        # Automated dependency update checks
-├── app_src/                  # Shared PWA templates and icons
-├── birr-tracker-pwa/         # Ready-to-deploy offline Progressive Web App
-├── birr-tracker-pwa.zip      # Zipped PWA distribution archive
-├── Birr_Tracker.html         # Single-file standalone tracker
-├── BirrTrackerAndroid/       # Native Android Gradle project
-├── services/web/             # Expo React Native + SQLite Small Business Manager
-├── Ethio Birr Tracker Logo.png
-├── CHANGELOG.md              # Version history and release notes
-├── CODE_OF_CONDUCT.md        # Community guidelines (Contributor Covenant 2.1)
-├── CONTRIBUTING.md           # How to contribute, test, and open PRs
-├── LICENSE                   # MIT License
-├── SECURITY.md               # Responsible security reporting & privacy model
-└── SUPPORT.md                # Getting help and contacting the maintainer
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml          # Structured bug reporting form
+│   │   ├── feature_request.yml     # Feature proposal form
+│   │   ├── question_feedback.yml   # Questions, feedback & translations form
+│   │   └── config.yml              # Security & support quick links
+│   ├── workflows/
+│   │   ├── ci.yml                  # TypeScript check + PWA asset validation
+│   │   └── deploy-pages.yml        # GitHub Pages live PWA deployment
+│   ├── CODEOWNERS                  # Maintainer review assignment (@addex12)
+│   ├── PULL_REQUEST_TEMPLATE.md    # Contributor PR checklist
+│   └── dependabot.yml              # Automated npm, Gradle & Actions updates
+├── app_src/                        # Shared PWA source files & app icons
+├── birr-tracker-pwa/               # Ready-to-host offline Progressive Web App
+├── Birr_Tracker.html               # Single-file standalone web app
+├── BirrTrackerAndroid/             # Native Android Gradle project (Java)
+├── services/web/                   # Expo React Native + SQLite Small Business Manager
+├── Ethio Birr Tracker Logo.png     # Project logo
+├── CHANGELOG.md                    # Version history (Keep a Changelog)
+├── CODE_OF_CONDUCT.md              # Contributor Covenant v2.1
+├── CONTRIBUTING.md                 # Development & pull request guide
+├── LICENSE                         # MIT License
+├── SECURITY.md                     # Private vulnerability disclosure policy
+└── SUPPORT.md                      # Support channels & maintainer contact
 ```
 
 </details>
 
-<details>
-<summary><b>🗺️ Roadmap & Future Ideas</b></summary>
+---
 
-- [x] Offline-first PWA with Service Worker caching & dark/light themes
-- [x] Ethiopian bank/mobile-money accounts & dual Gregorian/Ethiopian calendar
-- [x] Interactive SVG analytics, budgets, savings goals & Home/Loan planner
-- [x] Native Android wrapper with reminders, PDF printing & Drive share sheet
-- [x] Expo + SQLite Ethiopian Small Business Manager with English & Amharic (`አማርኛ`)
-- [ ] Full Amharic (`አማርኛ`) translation in the Personal Finance PWA
-- [ ] Automated APK build artifact on tagged GitHub Releases
-- [ ] Optional encrypted local backup export
+## 🗺️ Project Roadmap
 
-Have an idea? **[Request a feature!](https://github.com/addex12/Birr-Tracker/issues/new?template=feature_request.yml)**
+- [x] Offline-first Personal Finance PWA with Service Worker caching & dark/light mode
+- [x] Ethiopian banks/wallets (`Cash`, `CBE`, `Telebirr`, `CBE Birr`, `Awash`, `Dashen`, `Abyssinia`) & local categories (`Equb / Edir`)
+- [x] Dual Gregorian & Ethiopian Calendar (`Meskerem`–`Pagume`) with UTF-8 CSV export
+- [x] Interactive SVG analytics, budgets, alerts, savings goals & Home/Loan Planner
+- [x] Native Android app (`BirrTrackerAndroid`) with reminders, `Downloads` backup & PDF printing
+- [x] Bilingual (`EN` / `አማርኛ`) Expo + SQLite Small Business Manager (`services/web/`)
+- [x] GitHub CI validation workflow & GitHub Pages PWA deployment workflow
+- [ ] Full Amharic (`አማርኛ`) localization inside `birr-tracker-pwa`
+- [ ] Automated Android APK release builds on tagged GitHub Releases
+- [ ] Optional passphrase-encrypted JSON backup export
 
-</details>
+> [!TIP]
+> Want to help check off one of the `[ ]` roadmap items? Pick one, open an issue to discuss, or send a Pull Request!
 
 ---
 
 ## ❓ FAQ
 
 <details>
-<summary><b>Does Birr Tracker require an internet connection or login?</b></summary>
+<summary><b>1. Do I need internet access or an account to use Birr Tracker?</b></summary>
 
-**No.** Both the Personal Finance PWA and the Ethiopian Small Business Manager are designed to work 100% offline with no accounts or sign-ins required.
-
-</details>
-
-<details>
-<summary><b>Where is my financial data stored?</b></summary>
-
-- **PWA / Standalone HTML:** Stored locally on your device in browser `localStorage` (with persistent storage requested automatically).
-- **Small Business Manager (`services/web`):** Stored locally in an on-device SQLite database (`business-manager.db`).
-- **Backups:** Data only leaves your device when you explicitly export a JSON/CSV/PDF file or share a backup.
+No! Every version works **100% offline** with no login, phone verification, or subscription fees.
 
 </details>
 
 <details>
-<summary><b>Can I move my data between devices?</b></summary>
+<summary><b>2. Is my financial data shared with any server?</b></summary>
 
-Yes! Export a `.json` backup from Settings / More, save it to your device or Google Drive, and restore it on another device—or import it into the Small Business Manager.
+Never. Your records are stored locally in browser `localStorage` (for the PWA / standalone HTML) or on-device SQLite (`business-manager.db` for the Small Business Manager). Data is only exported when you click **Backup / Export / Share**.
 
 </details>
 
 <details>
-<summary><b>How do I enable the live GitHub Pages PWA & About section on GitHub?</b></summary>
+<summary><b>3. How do I transfer my data to a new phone?</b></summary>
 
-1. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions** (the included `.github/workflows/deploy-pages.yml` workflow will publish `birr-tracker-pwa/` automatically to `https://addex12.github.io/Birr-Tracker/`).
-2. Click the gear icon (⚙️) next to **About** on your repository homepage and paste:
-   - **Description:** `Offline-first Ethiopian Birr (ETB) personal finance, budgeting, and small-business tracker (PWA, Android & Expo SQLite)`
-   - **Website:** `https://addex12.github.io/Birr-Tracker/`
-   - **Topics:** `ethiopian-birr`, `ethiopia`, `expense-tracker`, `personal-finance`, `small-business`, `offline-first`, `pwa`, `android`, `expo`, `react-native`, `sqlite`
+Open **More / Settings**, tap **Export backup JSON**, save or share the `.json` file (for instance to Google Drive or Telegram Saved Messages), then open Birr Tracker on your new device and use **Restore**.
+
+</details>
+
+<details>
+<summary><b>4. How do I enable the Live PWA & protect the <code>main</code> branch on GitHub?</b></summary>
+
+1. **Enable Live PWA:** Go to **Settings → Pages → Source**, choose **GitHub Actions**, then run **Actions → Deploy PWA to GitHub Pages → Run workflow**.
+2. **Protect `main` branch:** Click **Settings → Branches → Add branch ruleset** (or **Add classic branch protection rule** for `main`), require pull requests before merging, and require the `CI` status checks (`TypeScript Check` & `Validate PWA & Standalone Assets`) to pass.
 
 </details>
 
 ---
 
-## 🤝 Contributing
+> [!CAUTION]
+> **Security Notice:** Please never report security vulnerabilities or attach private financial backup files in public GitHub issues. Follow our private disclosure instructions in [SECURITY.md](SECURITY.md).
 
-We warmly welcome contributions of every size—bug fixes, UI improvements, **Amharic (`አማርኛ`) / local language translations**, documentation updates, and feature ideas!
+---
 
-- 💬 Have a question or feedback? [Open a Question / Feedback issue](https://github.com/addex12/Birr-Tracker/issues/new?template=question_feedback.yml)
-- 🐛 Found a bug? [Submit a Bug Report](https://github.com/addex12/Birr-Tracker/issues/new?template=bug_report.yml)
-- ✨ Want a new feature? [Suggest a Feature](https://github.com/addex12/Birr-Tracker/issues/new?template=feature_request.yml)
-- 📖 Ready to code? Check out [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md)
+## 🤝 Contributing & Community
 
-## 🛡️ Security & Support
+Contributions of every kind are warmly welcomed—bug reports, UI refinements, **Amharic (`አማርኛ`) translation improvements**, documentation updates, and new features!
 
-- **Security:** Please report vulnerabilities privately—see [SECURITY.md](SECURITY.md).
-- **Support:** Need a hand? Visit [SUPPORT.md](SUPPORT.md) or contact **Adugna Gizaw** at [gizawadugna@gmail.com](mailto:gizawadugna@gmail.com).
-- **Releases:** See [CHANGELOG.md](CHANGELOG.md) for version history.
+- 💬 **Questions / Ideas / Translations:** [Open a Question or Feedback Issue](https://github.com/addex12/Birr-Tracker/issues/new?template=question_feedback.yml)
+- 🐛 **Bug Reports:** [Submit a Bug Report](https://github.com/addex12/Birr-Tracker/issues/new?template=bug_report.yml)
+- ✨ **Feature Requests:** [Propose a Feature](https://github.com/addex12/Birr-Tracker/issues/new?template=feature_request.yml)
+- 🛠️ **Developer Guide:** Read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md)
+- 🆘 **Need Help?** Visit [SUPPORT.md](SUPPORT.md) or email **Adugna Gizaw** at [gizawadugna@gmail.com](mailto:gizawadugna@gmail.com)
+
+---
+
+## 🔎 Search & Use-Case Keywords
+
+<details>
+<summary><b>Keywords & Covered Topics (Click to expand)</b></summary>
+
+`Ethiopian Birr tracker` · `ETB expense tracker` · `Ethiopia personal finance app` · `Offline budget planner Ethiopia` · `Telebirr expense tracker` · `CBE Birr tracker` · `Commercial Bank of Ethiopia tracker` · `Awash Bank` · `Dashen Bank` · `Bank of Abyssinia` · `Equb tracker` · `Edir finance tracker` · `Ethiopian calendar Meskerem Pagume` · `Amharic accounting app አማርኛ` · `Ethiopian small business manager` · `POS and inventory app Ethiopia` · `Customer debt and supplier ledger` · `Profit and loss PDF report` · `Offline PWA finance app` · `Android WebView finance app` · `React Native Expo SQLite accounting`
+
+</details>
+
+---
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE) — Copyright (c) 2026 **Adugna Gizaw**.
-
----
+Licensed under the [MIT License](LICENSE) — Copyright © 2026 **Adugna Gizaw**.
 
 <div align="center">
-  Made with ❤️ in Ethiopia — if <b>Birr Tracker</b> helps you manage your finances, please consider giving the repo a ⭐!
+
+Made with ❤️ in Ethiopia 🇪🇹  
+If **Birr Tracker** helps you manage your finances or business, consider giving it a ⭐ [**Star on GitHub**](https://github.com/addex12/Birr-Tracker)!
+
+[⬆️ Back to Top](#top)
+
 </div>
