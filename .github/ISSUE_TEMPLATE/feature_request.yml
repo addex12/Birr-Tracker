@@ -1,8 +1,12 @@
-name: Feature Request
+name: ✨ Feature Request
 description: Suggest an improvement or new feature for Birr Tracker
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea that would make **Birr Tracker** more useful for personal budgets or Ethiopian small businesses? Share it below!
   - type: dropdown
     id: component
     attributes:
@@ -19,18 +23,18 @@ body:
     id: problem
     attributes:
       label: Problem or Motivation
-      description: What problem does this solve or why would it be useful?
+      description: What challenge are you trying to solve or what workflow would this improve?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
       label: Proposed Solution
-      description: Describe how you would like this feature to work.
+      description: Describe how you envision this feature working.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives Considered
-      description: Any alternative approaches or workarounds you have considered.
+      description: Any workarounds or alternative ideas you've tried?

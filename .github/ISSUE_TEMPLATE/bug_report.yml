@@ -1,8 +1,12 @@
-name: Bug Report
+name: 🐛 Bug Report
 description: Report a bug or unexpected behavior in Birr Tracker
 title: "[Bug]: "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping us improve **Birr Tracker**! Please fill in the details below so we can reproduce and fix the issue quickly.
   - type: dropdown
     id: component
     attributes:
@@ -19,17 +23,17 @@ body:
     id: description
     attributes:
       label: What happened?
-      description: A clear description of the bug.
+      description: Describe the bug clearly (please avoid sharing private financial amounts or personal data).
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: List the steps needed to reproduce the issue.
+      description: How can we trigger this behavior?
       placeholder: |
         1. Open ...
-        2. Tap/Click ...
+        2. Tap / click ...
         3. Observe ...
     validations:
       required: true
@@ -44,4 +48,4 @@ body:
     id: environment
     attributes:
       label: Device / OS / Browser
-      placeholder: e.g., Android 14 / Chrome 129
+      placeholder: e.g., Android 14 / Chrome 129 / Expo Go

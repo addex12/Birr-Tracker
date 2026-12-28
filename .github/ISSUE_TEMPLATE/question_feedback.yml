@@ -1,0 +1,40 @@
+name: 💬 Question, Feedback, or Translation
+description: Ask a question, share feedback, or suggest English / Amharic (አማርኛ) improvements
+title: "[Feedback]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        👋 **Welcome!** Thanks for reaching out. Whether you have a question, translation tip, or idea to make Birr Tracker better, we'd love to hear from you!
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What is this about?
+      options:
+        - General question / How-to
+        - Feedback on Birr Tracker
+        - Amharic (አማርኛ) / English translation improvement
+        - Documentation / Setup help
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Related Component
+      options:
+        - birr-tracker-pwa (Web / Mobile PWA)
+        - Birr_Tracker.html (Standalone HTML)
+        - BirrTrackerAndroid (Android App)
+        - services/web (Ethiopian Small Business Manager)
+        - Repository / Docs
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Tell us more
+      description: Share your question, feedback, or suggested translation text.
+      placeholder: Please avoid sharing personal financial records or private contact numbers.
+    validations:
+      required: true

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security Vulnerability Report
+  - name: 🔒 Security Vulnerability Report
     url: https://github.com/addex12/Birr-Tracker/blob/main/SECURITY.md
     about: Please report security issues privately using the instructions in SECURITY.md.
-  - name: Support & Questions
+  - name: 💬 Support & Help Guide
     url: https://github.com/addex12/Birr-Tracker/blob/main/SUPPORT.md
-    about: Find help and maintainer contact information.
+    about: Find FAQ links, troubleshooting tips, and maintainer contact info.

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  web-typecheck:
+    name: TypeScript Check (Small Business Manager)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: services/web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+  pwa-validate:
+    name: Validate PWA & Standalone Assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate web manifests and service workers
+        run: |
+          python3 -m json.tool birr-tracker-pwa/manifest.webmanifest > /dev/null
+          python3 -m json.tool app_src/manifest.webmanifest > /dev/null
+          node --check birr-tracker-pwa/sw.js
+          node --check app_src/sw.js
+          test -s birr-tracker-pwa/index.html
+          test -s Birr_Tracker.html

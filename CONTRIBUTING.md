@@ -1,50 +1,64 @@
 # Contributing to Birr Tracker
 
-Thank you for your interest in contributing to **Birr Tracker**! Contributions of all kinds—bug reports, feature suggestions, documentation improvements, translations (English / Amharic), and pull requests—are welcome.
+Welcome, and thank you for taking the time to contribute to **Birr Tracker**! 🎉  
+Whether you're reporting a bug, improving Amharic/English wording, suggesting a small-business workflow, or opening a pull request, your help makes this project better for users across Ethiopia.
 
-## Code of Conduct
+## 🤝 Community Standards
 
-By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
+Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md) in all interactions—we want this space to feel welcoming, respectful, and helpful to everyone.
 
-## How to Contribute
+## 🌟 Ways You Can Help
 
-### Reporting Bugs
+- **Report bugs** clearly using our [Bug Report form](https://github.com/addex12/Birr-Tracker/issues/new?template=bug_report.yml).
+- **Suggest ideas** or Ethiopian-specific improvements using our [Feature Request form](https://github.com/addex12/Birr-Tracker/issues/new?template=feature_request.yml).
+- **Improve translations & UX** (especially Amharic `አማርኛ` / English labels and accessibility) via our [Question / Feedback form](https://github.com/addex12/Birr-Tracker/issues/new?template=question_feedback.yml) or a PR.
+- **Submit code or documentation fixes** with a Pull Request!
 
-Before opening a bug report, please search existing issues to avoid duplicates. When creating a new issue, use the **Bug Report** template and include:
+## 🛠️ Local Development Setup
 
-- Which component is affected (`birr-tracker-pwa`, `BirrTrackerAndroid`, or `services/web`)
-- Steps to reproduce the issue
-- Expected vs. actual behavior
-- Device / OS / browser version
+### 1. Personal Finance PWA (`birr-tracker-pwa/` & `Birr_Tracker.html`)
 
-### Suggesting Features
+Serve the PWA folder locally to test offline caching and service worker behavior:
 
-Use the **Feature Request** template to describe the problem you are trying to solve and how the feature would help Ethiopian Birr / small-business users.
+```bash
+cd birr-tracker-pwa
+python3 -m http.server 8000
+```
 
-### Submitting Pull Requests
+Then open `http://localhost:8000` in your browser.
 
-1. Fork the repository and create a new branch from `main`:
+### 2. Ethiopian Small Business Manager (`services/web/`)
+
+Requires Node.js 18+ and npm:
+
+```bash
+cd services/web
+npm install
+npm run typecheck
+npm start
+```
+
+### 3. Android App (`BirrTrackerAndroid/`)
+
+Requires JDK 17 and Android SDK (API 34):
+
+```bash
+cd BirrTrackerAndroid
+./gradlew assembleDebug
+```
+
+## 🚀 Pull Request Workflow
+
+1. **Fork** the repository and create a branch from `main`:
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b feat/your-improvement
    ```
-2. Make your changes, keeping commits clear and focused.
-3. Verify your changes:
-   - **PWA**: Open `birr-tracker-pwa/index.html` via a local static server and test offline behavior.
-   - **Expo App (`services/web`)**:
-     ```bash
-     cd services/web
-     npm install
-     npm run typecheck
-     ```
-   - **Android App (`BirrTrackerAndroid`)**:
-     ```bash
-     cd BirrTrackerAndroid
-     ./gradlew assembleDebug
-     ```
-4. Push your branch and open a Pull Request using the PR template.
+2. Keep changes focused and well-tested across the component you edited.
+3. Make sure `npm run typecheck` passes if you modified `services/web/`.
+4. Keep offline-first privacy intact:
+   - Core features must work without internet access or forced login.
+   - Never collect or transmit user financial records externally.
+   - Never commit keystores (`*.jks`, `*.keystore`), `.env` files, `local.properties`, or build artifacts.
+5. Open a Pull Request using the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and describe what changed and how you tested it.
 
-## Coding Guidelines
-
-- Keep offline-first behavior intact—core features should work without internet access.
-- Do not commit secrets, keystores (`*.jks`, `*.keystore`), `local.properties`, or build artifacts.
-- Keep user financial data strictly on-device unless the user explicitly exports or shares it.
+Thank you for helping build better financial tools! 💚

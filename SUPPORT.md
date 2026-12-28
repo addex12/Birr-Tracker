@@ -1,10 +1,13 @@
-# Support
+# Support & Help 💬
 
-Need help with **Birr Tracker**?
+Welcome! If you need help using **Birr Tracker**, restoring a backup, or building one of the apps, you're in the right place.
 
-## Where to Get Help
+## Ways to Get Help
 
-- **Bug reports & feature requests**: Open an issue on [GitHub Issues](https://github.com/addex12/Birr-Tracker/issues).
-- **General questions & discussion**: Check existing issues first, or open a new question issue.
-- **Security vulnerabilities**: See [SECURITY.md](SECURITY.md) for private reporting instructions.
-- **Direct contact**: Email the maintainer at **gizawadugna@gmail.com**.
+1. **Check the FAQ first:** Take a look at the [FAQ section in README.md](README.md#-faq) for quick answers on offline storage, backups, and setup.
+2. **Ask the community:** Open a friendly question via our [Question / Feedback Issue Form](https://github.com/addex12/Birr-Tracker/issues/new?template=question_feedback.yml).
+3. **Report a bug or request a feature:** Use [GitHub Issues](https://github.com/addex12/Birr-Tracker/issues/new/choose) so others can benefit from the solution too.
+4. **Private security concerns:** Please follow [SECURITY.md](SECURITY.md) instead of posting publicly.
+5. **Direct maintainer contact:** Reach out to **Adugna Gizaw** at [gizawadugna@gmail.com](mailto:gizawadugna@gmail.com).
+
+> 💡 When asking for help with a backup or device issue, please mention which version you're using (`birr-tracker-pwa`, `Birr_Tracker.html`, `BirrTrackerAndroid`, or `services/web`)—and never paste sensitive personal financial data publicly.

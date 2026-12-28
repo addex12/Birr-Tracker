@@ -1,28 +1,30 @@
-# Security Policy
+# Security Policy 🔒
 
 ## Supported Versions
 
-| Version | Supported |
-| ------- | --------- |
-| `1.x`   | Yes       |
+| Component / Version | Supported |
+| --- | --- |
+| `birr-tracker-pwa` / `Birr_Tracker.html` (`1.x`) | ✅ Yes |
+| `BirrTrackerAndroid` (`1.x`) | ✅ Yes |
+| `services/web` (`1.0.0`) | ✅ Yes |
+
+## Privacy & Security Model
+
+**Birr Tracker** is built around an **offline-first, local-only** privacy model:
+
+- 💾 Financial records live locally on your device (`localStorage` in the browser/PWA, SQLite in the Small Business Manager).
+- 🚫 No cloud account, login, or tracking analytics are required.
+- 📤 Backups (`JSON`, `CSV`, `PDF`) are only generated or shared when explicitly triggered by the user.
 
 ## Reporting a Vulnerability
 
-Please **do not** report security vulnerabilities through public GitHub issues.
+Please **do not** disclose security vulnerabilities in public GitHub issues.
 
-If you discover a security issue in Birr Tracker, please report it privately by emailing **gizawadugna@gmail.com** with:
+Instead, email **Adugna Gizaw** privately at **[gizawadugna@gmail.com](mailto:gizawadugna@gmail.com)** with:
 
-- A clear description of the vulnerability
-- Steps to reproduce or a proof of concept
-- The affected component (`birr-tracker-pwa`, `BirrTrackerAndroid`, `services/web`, or `Birr_Tracker.html`)
-- Any suggested fix, if you have one
+- A clear summary of the vulnerability
+- Steps to reproduce or a minimal proof of concept
+- Affected component (`birr-tracker-pwa`, `Birr_Tracker.html`, `BirrTrackerAndroid`, or `services/web`)
+- Any suggested remediation, if available
 
-You can expect an acknowledgment within 72 hours and updates as the issue is investigated and resolved.
-
-## Security & Privacy Model
-
-Birr Tracker is designed to be **offline-first**:
-
-- Financial records are stored locally on the user's device.
-- No sign-in or cloud upload is required for core tracking functionality.
-- Backups are only exported or shared when explicitly initiated by the user.
+We aim to acknowledge reports within **72 hours** and keep you updated until a fix is released.
