@@ -1,0 +1,36 @@
+name: Feature Request
+description: Suggest an improvement or new feature for Birr Tracker
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target Component
+      options:
+        - birr-tracker-pwa
+        - Birr_Tracker.html
+        - BirrTrackerAndroid
+        - services/web (Ethiopian Small Business Manager)
+        - All / Cross-platform
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What problem does this solve or why would it be useful?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you would like this feature to work.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any alternative approaches or workarounds you have considered.

@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Ethiopian Small Business Manager",
+    "slug": "ethiopian-small-business-manager",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": { "package": "com.ethiopianbusiness.manager" },
+    "plugins": ["expo-sqlite"]
+  }
+}
