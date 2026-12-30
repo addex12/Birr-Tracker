@@ -13,10 +13,16 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      # Major Expo SDK / React Native upgrades require coordinated expo-doctor migrations
+      # Keep Expo SDK 53 compatible versions; upgrade via coordinated `npx expo install`
       - dependency-name: "expo*"
         update-types: ["version-update:semver-major"]
-      - dependency-name: "react*"
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-native"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@react-native-async-storage/async-storage"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "gradle"
