@@ -12,8 +12,9 @@
 *በኢትዮጵያ ብር (`ETB`) ገቢዎን፣ ወጪዎን፣ ቁጠባዎንና የንግድ ሂሳብዎን ያለ ኢንተርኔት በቀላሉ ይቆጣጠሩ።*
 
 <p>
-  <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml/badge.svg" alt="CI Build Status" /></a>
   <a href="https://addex12.github.io/Birr-Tracker/"><img src="https://img.shields.io/badge/🚀_Try_Live_PWA-Launch_App-0b7a3e?style=for-the-badge" alt="Try Live Birr Tracker PWA" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI Build Status" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/deploy-pages.yml"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/deploy-pages.yml/badge.svg?branch=main" alt="GitHub Pages Deploy" /></a>
   <a href="https://github.com/addex12/Birr-Tracker/stargazers"><img src="https://img.shields.io/github/stars/addex12/Birr-Tracker?style=for-the-badge&color=f2b705" alt="GitHub Stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="MIT License" /></a>
 </p>
@@ -21,14 +22,42 @@
 <p>
   <img src="https://img.shields.io/badge/Currency-ETB_(Birr)-0b7a3e?style=flat-square" alt="Ethiopian Birr ETB" />
   <img src="https://img.shields.io/badge/Languages-English_%7C_%E1%8A%A0%E1%88%9B%E1%88%AD%E1%8A%9B-f2b705?style=flat-square" alt="English and Amharic" />
+  <img src="https://img.shields.io/badge/Calendar-Gregorian_%26_Ethiopian-0d9488?style=flat-square" alt="Gregorian and Ethiopian Calendar" />
   <img src="https://img.shields.io/badge/Offline--First-100%25_Local-0f766e?style=flat-square" alt="100% Offline First" />
+  <img src="https://img.shields.io/badge/Zero_Tracking-On--Device_Only-15803d?style=flat-square" alt="On-Device Privacy" />
   <img src="https://img.shields.io/badge/PWA-Installable-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="Progressive Web App" />
-  <img src="https://img.shields.io/badge/Android-Gradle_%26_Expo-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android App" />
-  <img src="https://img.shields.io/badge/React_Native-Expo_53-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo React Native" />
+  <img src="https://img.shields.io/badge/HTML5-Single_File_%26_PWA-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/Android-API_34-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 34" />
+  <img src="https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 17" />
+  <img src="https://img.shields.io/badge/Gradle-8-02303A?style=flat-square&logo=gradle&logoColor=white" alt="Gradle" />
+  <img src="https://img.shields.io/badge/React_Native-0.79-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React Native" />
+  <img src="https://img.shields.io/badge/Expo-SDK_53-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo SDK 53" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/SQLite-Local_DB-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+</p>
+
+<p>
+  <a href="https://github.com/addex12/Birr-Tracker/network/members"><img src="https://img.shields.io/github/forks/addex12/Birr-Tracker?style=flat-square&color=3b82f6" alt="GitHub Forks" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/watchers"><img src="https://img.shields.io/github/watchers/addex12/Birr-Tracker?style=flat-square" alt="GitHub Watchers" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/graphs/contributors"><img src="https://img.shields.io/github/contributors/addex12/Birr-Tracker?style=flat-square&color=10b981" alt="Contributors" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/commits/main"><img src="https://img.shields.io/github/last-commit/addex12/Birr-Tracker/main?style=flat-square" alt="Last Commit" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/commits/main"><img src="https://img.shields.io/github/commit-activity/m/addex12/Birr-Tracker?style=flat-square" alt="Commit Activity" /></a>
   <a href="https://github.com/addex12/Birr-Tracker/issues"><img src="https://img.shields.io/github/issues/addex12/Birr-Tracker?style=flat-square" alt="Open Issues" /></a>
-  <a href="https://github.com/addex12/Birr-Tracker/commits/main"><img src="https://img.shields.io/github/last-commit/addex12/Birr-Tracker?style=flat-square" alt="Last Commit" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/addex12/Birr-Tracker?style=flat-square&color=16a34a" alt="Closed Issues" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/pulls"><img src="https://img.shields.io/github/issues-pr/addex12/Birr-Tracker?style=flat-square" alt="Open Pull Requests" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/pulls?q=is%3Apr+is%3Aclosed"><img src="https://img.shields.io/github/issues-pr-closed/addex12/Birr-Tracker?style=flat-square&color=16a34a" alt="Closed Pull Requests" /></a>
+  <img src="https://img.shields.io/github/repo-size/addex12/Birr-Tracker?style=flat-square" alt="Repository Size" />
+  <img src="https://img.shields.io/github/languages/code-size/addex12/Birr-Tracker?style=flat-square" alt="Code Size" />
+  <img src="https://img.shields.io/github/languages/top/addex12/Birr-Tracker?style=flat-square" alt="Top Language" />
+</p>
+
+<p>
+  <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/dependabot/dependabot-updates"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/dependabot/dependabot-updates/badge.svg" alt="Dependabot Updates" /></a>
+  <a href="https://gitdiagram.com/addex12/birr-tracker?utm_source=readme&utm_medium=badge"><img src="https://gitdiagram.com/diagram-badge.svg" alt="Architecture diagram" /></a>
+  <img src="https://img.shields.io/badge/Maintained%3F-Yes-16a34a?style=flat-square" alt="Actively Maintained" />
+  <img src="https://img.shields.io/badge/Made_for-Ethiopia_%F0%9F%87%AA%F0%9F%87%B9-0b7a3e?style=flat-square" alt="Made for Ethiopia" />
+  <a href="https://twitter.com/eleganceict1"><img src="https://img.shields.io/badge/Follow-%40eleganceict1-1DA1F2?style=flat-square&logo=x&logoColor=white" alt="Follow on X" /></a>
+  <a href="https://www.linkedin.com/in/eleganceict"><img src="https://img.shields.io/badge/LinkedIn-Elegance_ICT-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
 <p>
@@ -329,6 +358,8 @@ erDiagram
 ---
 
 ## 🗺️ Architecture & Data Flow
+
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/addex12/birr-tracker?utm_source=readme&utm_medium=badge)
 
 ```mermaid
 flowchart TB
