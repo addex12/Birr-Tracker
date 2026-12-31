@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - Interactive GitHub repository setup with live PWA deployment workflow (GitHub Pages), automated CI checks, Dependabot configuration, `CODEOWNERS`, `CHANGELOG.md`, and `.gitattributes`.
 - Question, Feedback & Translation issue form for community engagement.
+- Full **category CRUD** in the Birr Tracker Android app and shared `app_src` app: create, rename (with emoji), and delete expense and income categories from the **More** tab. Renaming keeps entries, budgets, and reports linked; deleting moves affected entries to **Other**, cleans up budgets, blocks duplicate names, and protects the fallback **Other** category.
+- Birr Tracker Android version bumped to **1.1.0** (versionCode 2).
 
 ## [1.0.0] - 2026-12-28
 
