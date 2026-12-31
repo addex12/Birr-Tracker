@@ -17,7 +17,7 @@
     "expo-print": "~14.1.4",
     "expo-sharing": "~13.1.5",
     "expo-sqlite": "~15.2.14",
-    "react": "19.0.0",
+    "react": "19.0.9",
     "react-native": "0.79.2"
   },
   "devDependencies": {
