@@ -15,6 +15,7 @@
   <a href="https://addex12.github.io/Birr-Tracker/"><img src="https://img.shields.io/badge/🚀_Try_Live_PWA-Launch_App-0b7a3e?style=for-the-badge" alt="Try Live Birr Tracker PWA" /></a>
   <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI Build Status" /></a>
   <a href="https://github.com/addex12/Birr-Tracker/actions/workflows/deploy-pages.yml"><img src="https://github.com/addex12/Birr-Tracker/actions/workflows/deploy-pages.yml/badge.svg?branch=main" alt="GitHub Pages Deploy" /></a>
+  <a href="https://github.com/addex12/Birr-Tracker/releases/latest"><img src="https://img.shields.io/github/v/release/addex12/Birr-Tracker?style=for-the-badge&label=Latest%20APK&color=3DDC84" alt="Latest Android APK Release" /></a>
   <a href="https://github.com/addex12/Birr-Tracker/stargazers"><img src="https://img.shields.io/github/stars/addex12/Birr-Tracker?style=for-the-badge&color=f2b705" alt="GitHub Stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="MIT License" /></a>
 </p>
@@ -95,7 +96,8 @@ Managing money in Ethiopia comes with unique daily realities—juggling **Cash**
 
 > [!TIP]
 > **New here?** You don't need to install developer tools just to try it!
-> - 👉 Launch the **[Live Interactive PWA](https://addex12.github.io/Birr-Tracker/)** in your browser (when GitHub Pages is enabled), **or**
+> - 👉 Launch the **[Live Interactive PWA](https://addex12.github.io/Birr-Tracker/)** in your browser, **or**
+> - 👉 Download the latest Android APK from the **[Releases page](https://github.com/addex12/Birr-Tracker/releases/latest)**, **or**
 > - 👉 Download & double-click [`Birr_Tracker.html`](Birr_Tracker.html) to open the full tracker in one standalone file!
 
 ---
@@ -106,7 +108,7 @@ Managing money in Ethiopia comes with unique daily realities—juggling **Cash**
 | --- | --- | --- |
 | **👤 Individuals & Families** | `birr-tracker-pwa/` or `Birr_Tracker.html` | Track daily ETB expenses, *Equb/Edir*, budgets, savings goals, and recurring bills offline. |
 | **🏡 Home & Car Planners** | `birr-tracker-pwa/` (**Home plan** tab) | Model Ethiopian house loans, LTV%, bank/legal fees, emergency reserves, and cash flow interactively. |
-| **📱 Android Users** | `BirrTrackerAndroid/` | Get native Android backup saving to `Downloads`, Google Drive share sheet, PDF print, and reminders. |
+| **📱 Android Users** | `BirrTrackerAndroid/` | Get the newest feature set: category/account CRUD, 53 on-device AI analyses, native backup saving to `Downloads`, Google Drive share sheet, PDF print, and reminders. |
 | **🏪 Shop Owners & SMEs** | `services/web/` (**Small Business Manager**) | Manage sales, purchases, stock levels, customer & supplier debts, P&L PDFs, and **Amharic (`አማርኛ`)** UI. |
 
 ---
@@ -129,6 +131,11 @@ Compare every component included in this repository before picking your setup:
 | **PDF Receipts / Reports** | 🖨️ Browser Print | 🖨️ Browser Print | ✅ `PrintManager` | ✅ `expo-print` PDF |
 | **Native Reminders & Drive Share** | — | — | ✅ `AlarmManager` | ✅ `expo-sharing` |
 | **JSON Backup & Restore** | ✅ | ✅ | ✅ `Downloads` Folder | ✅ Atomic Import/Export |
+| **Category & Bank Account CRUD** | — | — | ✅ | — |
+| **On-device AI Analyses (53 checks)** | — | — | ✅ | — |
+
+> [!NOTE]
+> The Android app bundles the latest [`app_src/index.html`](app_src/index.html) (category/account CRUD + 53 AI analyses). The standalone [`Birr_Tracker.html`](Birr_Tracker.html) and [`birr-tracker-pwa/`](birr-tracker-pwa/) bundles are separate, compatible builds.
 
 > [!IMPORTANT]
 > **Upgrading from Personal Tracker to Small Business Manager?**
@@ -140,9 +147,9 @@ Compare every component included in this repository before picking your setup:
 
 - 🏦 **Ethiopian Accounts Out of the Box:** Pre-loaded with **Cash**, **CBE**, **Telebirr**, **CBE Birr**, **Awash**, **Dashen**, **Abyssinia**, and **Other**, plus custom accounts, opening balances, reconciliation adjustments, and locked reserve pots.
 - 🍲 **Everyday Ethiopian Categories:** *Food & Injera*, *Coffee & Café*, *Transport (Taxi/Bajaj)*, *Rent*, *Electricity & Water*, *Airtime & Data*, *Equb / Edir*, *Church / Mosque / Gifts*, *Education*, *Health*, *Shopping & Clothes*, *Family Support*, *Entertainment*, and *Fees & Charges*.
-- 🗂️ **Category CRUD:** Create, rename (with emoji), or delete expense and income categories from the **More** tab. Entries, budgets, and reports stay linked when a category is edited; deleting a category moves its entries to **Other** and removes its budgets. Duplicate names are blocked and the fallback **Other** category is protected.
-- 🏦 **Bank Account CRUD:** Create, rename, or delete built-in and custom accounts from the **More** tab. Renaming migrates every transaction, transfer, recurring entry, opening balance, reserve, goal, and balance adjustment; unused accounts can be deleted, accounts in use are protected, and the last account cannot be removed.
-- 🤖 **On-device AI Analyses (53 checks):** A new **AI Analyses** tab scores your financial health and runs 53 private analyses across cash flow, categories, habits, budgets, income, forecasts/risk, goals, accounts and data quality. The AI assistant also answers these topics. Everything runs offline from the selected period's data.
+- 🗂️ **Category CRUD (Android app):** Create, rename (with emoji), or delete expense and income categories from the **More** tab. Entries, budgets, and reports stay linked when a category is edited; deleting a category moves its entries to **Other** and removes its budgets. Duplicate names are blocked and the fallback **Other** category is protected.
+- 🏦 **Bank Account CRUD (Android app):** Create, rename, or delete built-in and custom accounts from the **More** tab. Renaming migrates every transaction, transfer, recurring entry, opening balance, reserve, goal, and balance adjustment; unused accounts can be deleted, accounts in use are protected, and the last account cannot be removed.
+- 🤖 **On-device AI Analyses (Android app, 53 checks):** A new **AI Analyses** tab scores your financial health and runs 53 private analyses across cash flow, categories, habits, budgets, income, forecasts/risk, goals, accounts and data quality. The AI assistant also answers these topics. Everything runs offline from the selected period's data.
 - 📅 **Dual Gregorian & Ethiopian Calendar:** Automatically calculates Ethiopian dates (`Meskerem`, `Tikimt`, `Hidar`, `Tahsas`, `Tir`, `Yekatit`, `Megabit`, `Miazia`, `Ginbot`, `Sene`, `Hamle`, `Nehase`, `Pagume`) and exports both in UTF-8 CSV reports for Excel.
 - 🏪 **Bilingual Small Business Manager (`EN` / `አማርኛ`):** Switch seamlessly between **English** and **Amharic** across Dashboard, Sales (`ሽያጭ`), Purchases (`ግዢ`), Inventory (`እቃ ክምችት`), Debts (`ዕዳዎች`), Expenses (`ወጪዎች`), and Reports (`ሪፖርቶች`).
 - 🌗 **Light & Dark Themes:** Comfortable day and night modes with mobile-first bottom tab navigation (`Home`, `History`, `Charts`, `Budgets`, `More`).
@@ -156,7 +163,7 @@ Expand any installation method below to get up and running:
 <details open>
 <summary><b>🌐 Method 1: Run or Install the Offline PWA (Recommended)</b></summary>
 
-1. **Online:** Visit **[addex12.github.io/Birr-Tracker](https://addex12.github.io/Birr-Tracker/)** (once GitHub Pages is enabled in Settings).
+1. **Online:** Visit **[addex12.github.io/Birr-Tracker](https://addex12.github.io/Birr-Tracker/)**. The PWA is deployed automatically from `birr-tracker-pwa/` by the GitHub Pages workflow.
 2. **Locally in 10 seconds:**
    ```bash
    git clone https://github.com/addex12/Birr-Tracker.git
@@ -180,12 +187,16 @@ No Node.js, Python, or web server required:
 <details>
 <summary><b>📱 Method 3: Build the Native Android App (<code>BirrTrackerAndroid/</code>)</b></summary>
 
-**Prerequisites:** JDK 17 and Android SDK (API 34).
+**Fastest install:** Download the latest signed debug APK from the **[Releases page](https://github.com/addex12/Birr-Tracker/releases/latest)**.
+
+**Build from source — prerequisites:** JDK 17 and Android SDK (API 34).
 
 ```bash
 cd BirrTrackerAndroid
 ./gradlew assembleDebug
 ```
+
+The debug APK is written to `BirrTrackerAndroid/app/build/outputs/apk/debug/Birr-Tracker-debug.apk`. The release workflow also builds an unsigned release APK for store/signing workflows. The Android app bundle is generated from [`app_src/index.html`](app_src/index.html); CI keeps both copies in sync.
 
 > **Windows users:** Run `gradlew.bat assembleDebug`.  
 > **Native capabilities added by [`MainActivity.java`](BirrTrackerAndroid/app/src/main/java/com/example/birrtracker/MainActivity.java):**
@@ -214,6 +225,26 @@ Press <kbd>a</kbd> in the Expo terminal (or run `npm run android`) to launch on 
 
 > [!WARNING]
 > **Keep Personal Backups Safe!** Because all financial records stay locally on your device, clearing browser site data or uninstalling the app without exporting a backup will erase local storage. Use **Export JSON** regularly and save a copy to Google Drive or local storage.
+
+---
+
+## ✅ CI, Tests & Releases
+
+| Workflow | What it checks |
+| --- | --- |
+| [`ci.yml`](.github/workflows/ci.yml) | TypeScript check for `services/web`, PWA/shared-app validation, app regression tests, and an Android debug APK build on every push/PR to `main` (also manual dispatch). |
+| [`android-release.yml`](.github/workflows/android-release.yml) | Triggered by `v*` tags or manual dispatch with an optional `release_tag`; runs the app tests, builds debug + unsigned release APKs, uploads artifacts, and publishes a GitHub Release. |
+| [`deploy-pages.yml`](.github/workflows/deploy-pages.yml) | Deploys `birr-tracker-pwa/` to GitHub Pages when the PWA changes. |
+
+**Run the checks locally:**
+
+```bash
+node tests/run-all.js                                # syntax, source sync, CRUD and AI tests
+(cd services/web && npm run typecheck)               # Small Business Manager
+(cd BirrTrackerAndroid && ./gradlew assembleDebug)   # Android debug APK
+```
+
+**Cut a new Android release:** bump `versionCode`/`versionName` in `BirrTrackerAndroid/app/build.gradle`, update `CHANGELOG.md`, then either push a tag (`git tag v1.3.1 && git push origin v1.3.1`) or run **Actions → Build Android APK & Release** with `release_tag=v1.3.1`. The latest APK is always available on the [Releases page](https://github.com/addex12/Birr-Tracker/releases/latest).
 
 ---
 
@@ -404,8 +435,9 @@ flowchart TB
 │   │   ├── question_feedback.yml   # Questions, feedback & translations form
 │   │   └── config.yml              # Security & support quick links
 │   ├── workflows/
-│   │   ├── ci.yml                  # TypeScript check + PWA asset validation
-│   │   └── deploy-pages.yml        # GitHub Pages live PWA deployment
+│   │   ├── ci.yml                  # TypeScript, shared-app tests & Android debug build
+│   │   ├── deploy-pages.yml        # GitHub Pages live PWA deployment
+│   │   └── android-release.yml     # Tagged/manual APK build & GitHub Release
 │   ├── CODEOWNERS                  # Maintainer review assignment (@addex12)
 │   ├── PULL_REQUEST_TEMPLATE.md    # Contributor PR checklist
 │   └── dependabot.yml              # Automated npm, Gradle & Actions updates
@@ -414,7 +446,10 @@ flowchart TB
 ├── Birr_Tracker.html               # Single-file standalone web app
 ├── BirrTrackerAndroid/             # Native Android Gradle project (Java)
 ├── services/web/                   # Expo React Native + SQLite Small Business Manager
+├── tests/                          # Node regression tests (sync, CRUD, AI analyses)
 ├── Ethio Birr Tracker Logo.png     # Project logo
+├── .editorconfig                   # Editor defaults
+├── README.md                       # Project, setup, CI & release guide
 ├── CHANGELOG.md                    # Version history (Keep a Changelog)
 ├── CODE_OF_CONDUCT.md              # Contributor Covenant v2.1
 ├── CONTRIBUTING.md                 # Development & pull request guide
@@ -438,9 +473,10 @@ flowchart TB
 - [x] Full bank account CRUD (create, read, rename, delete) with linked-data migration
 - [x] On-device AI analyses suite (53 analyses) with AI financial health score
 - [x] Bilingual (`EN` / `አማርኛ`) Expo + SQLite Small Business Manager (`services/web/`)
-- [x] GitHub CI validation workflow & GitHub Pages PWA deployment workflow
+- [x] GitHub CI validation (TypeScript, shared-app regression tests, Android debug build) & GitHub Pages PWA deployment workflow
+- [x] Repository community standards (README, Code of Conduct, CONTRIBUTING, SECURITY, SUPPORT, issue/PR templates, CODEOWNERS, Dependabot)
+- [x] Automated Android APK release builds on tagged GitHub Releases (debug + unsigned release APKs)
 - [ ] Full Amharic (`አማርኛ`) localization inside `birr-tracker-pwa`
-- [ ] Automated Android APK release builds on tagged GitHub Releases
 - [ ] Optional passphrase-encrypted JSON backup export
 
 > [!TIP]
@@ -467,15 +503,29 @@ Never. Your records are stored locally in browser `localStorage` (for the PWA / 
 <details>
 <summary><b>3. How do I transfer my data to a new phone?</b></summary>
 
-Open **More / Settings**, tap **Export backup JSON**, save or share the `.json` file (for instance to Google Drive or Telegram Saved Messages), then open Birr Tracker on your new device and use **Restore**.
+Open **More → Backup & export**, choose **Share backup** or **Backup file**, save the `.json` file (for example to Google Drive or Telegram Saved Messages), then open Birr Tracker on your new device and use **Import file** or paste the backup text into **Restore**.
 
 </details>
 
 <details>
 <summary><b>4. How do I enable the Live PWA & protect the <code>main</code> branch on GitHub?</b></summary>
 
-1. **Enable Live PWA:** Go to **Settings → Pages → Source**, choose **GitHub Actions**, then run **Actions → Deploy PWA to GitHub Pages → Run workflow**.
-2. **Protect `main` branch:** Click **Settings → Branches → Add branch ruleset** (or **Add classic branch protection rule** for `main`), require pull requests before merging, and require the `CI` status checks (`TypeScript Check` & `Validate PWA & Standalone Assets`) to pass.
+1. **Redeploy the PWA:** Pushes touching `birr-tracker-pwa/**` deploy automatically; you can also run **Actions → Deploy PWA to GitHub Pages → Run workflow**.
+2. **Protect `main` branch:** Click **Settings → Branches → Add branch ruleset** (or **Add classic branch protection rule** for `main`), require pull requests before merging, and require the `CI` status checks (`TypeScript Check (Small Business Manager)`, `Validate PWA, Shared App & Tests`, and `Build Android Debug APK`) to pass.
+
+</details>
+
+<details>
+<summary><b>5. Where can I download the latest Android APK?</b></summary>
+
+Open the **[Releases page](https://github.com/addex12/Birr-Tracker/releases/latest)** and download `Birr-Tracker-debug.apk` (signed and installable). The release workflow publishes a fresh debug APK and an unsigned release APK for every `v*` tag or manual release dispatch. See [CI, Tests & Releases](#-ci-tests--releases) for the process.
+
+</details>
+
+<details>
+<summary><b>6. Do the AI analyses send my data to the internet?</b></summary>
+
+No. All 53 analyses and the financial health score run **on-device** from your selected period and account data. They use local heuristics and your recorded transactions, not a cloud AI service. They are guidance, not financial advice, and your data never leaves your phone.
 
 </details>
 
@@ -503,7 +553,7 @@ Contributions of every kind are warmly welcomed—bug reports, UI refinements, *
 <details>
 <summary><b>Keywords & Covered Topics (Click to expand)</b></summary>
 
-`Ethiopian Birr tracker` · `ETB expense tracker` · `Ethiopia personal finance app` · `Offline budget planner Ethiopia` · `Telebirr expense tracker` · `CBE Birr tracker` · `Commercial Bank of Ethiopia tracker` · `Awash Bank` · `Dashen Bank` · `Bank of Abyssinia` · `Equb tracker` · `Edir finance tracker` · `Ethiopian calendar Meskerem Pagume` · `Amharic accounting app አማርኛ` · `Ethiopian small business manager` · `POS and inventory app Ethiopia` · `Customer debt and supplier ledger` · `Profit and loss PDF report` · `Offline PWA finance app` · `Android WebView finance app` · `React Native Expo SQLite accounting`
+`Ethiopian Birr tracker` · `ETB expense tracker` · `Ethiopia personal finance app` · `Offline budget planner Ethiopia` · `Telebirr expense tracker` · `CBE Birr tracker` · `Commercial Bank of Ethiopia tracker` · `Awash Bank` · `Dashen Bank` · `Bank of Abyssinia` · `Equb tracker` · `Edir finance tracker` · `Ethiopian calendar Meskerem Pagume` · `Amharic accounting app አማርኛ` · `Ethiopian small business manager` · `POS and inventory app Ethiopia` · `Customer debt and supplier ledger` · `Profit and loss PDF report` · `Offline PWA finance app` · `Android WebView finance app` · `React Native Expo SQLite accounting` · `On-device AI finance analysis` · `expense category CRUD` · `bank account CRUD` · `offline AI budget coach`
 
 </details>
 

@@ -6,3 +6,6 @@ contact_links:
   - name: 💬 Support & Help Guide
     url: https://github.com/addex12/Birr-Tracker/blob/main/SUPPORT.md
     about: Find FAQ links, troubleshooting tips, and maintainer contact info.
+  - name: 📦 Download Latest Android APK
+    url: https://github.com/addex12/Birr-Tracker/releases/latest
+    about: Install the latest published APK or inspect release notes.

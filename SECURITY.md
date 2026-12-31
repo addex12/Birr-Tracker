@@ -15,6 +15,7 @@
 - 💾 Financial records live locally on your device (`localStorage` in the browser/PWA, SQLite in the Small Business Manager).
 - 🚫 No cloud account, login, or tracking analytics are required.
 - 📤 Backups (`JSON`, `CSV`, `PDF`) are only generated or shared when explicitly triggered by the user.
+- 🤖 On-device AI analyses and the financial health score are local heuristics computed from your records; no AI service or network call is involved.
 
 ## Reporting a Vulnerability
 

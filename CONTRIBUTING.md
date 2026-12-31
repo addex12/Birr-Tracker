@@ -14,6 +14,29 @@ Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md) in all interact
 - **Improve translations & UX** (especially Amharic `አማርኛ` / English labels and accessibility) via our [Question / Feedback form](https://github.com/addex12/Birr-Tracker/issues/new?template=question_feedback.yml) or a PR.
 - **Submit code or documentation fixes** with a Pull Request!
 
+## 🗂️ Repository Layout & Source of Truth
+
+- [`app_src/index.html`](app_src/index.html) is the shared personal-app source and is bundled into the Android app as [`BirrTrackerAndroid/app/src/main/assets/index.html`](BirrTrackerAndroid/app/src/main/assets/index.html). **Keep these two files identical** — CI verifies this with `cmp`.
+- [`birr-tracker-pwa/`](birr-tracker-pwa/) is the deployable PWA and [`Birr_Tracker.html`](Birr_Tracker.html) is the single-file standalone build.
+- [`BirrTrackerAndroid/`](BirrTrackerAndroid/) is the Gradle Android wrapper (Java WebView).
+- [`services/web/`](services/web/) is the Expo + SQLite Small Business Manager.
+- [`tests/`](tests/) contains Node regression tests for the shared app (syntax/sync, CRUD and 53 AI analyses).
+- [`.github/workflows/`](.github/workflows/) contains CI, GitHub Pages deployment and Android release workflows.
+
+## 🧪 Checks to Run Before Opening a PR
+
+```bash
+node tests/run-all.js                                # syntax, source sync, CRUD and AI tests
+(cd services/web && npm run typecheck)               # Small Business Manager
+(cd BirrTrackerAndroid && ./gradlew assembleDebug)   # Android debug APK
+```
+
+If you changed `app_src/index.html`, sync the Android bundle first:
+
+```bash
+cp app_src/index.html BirrTrackerAndroid/app/src/main/assets/index.html
+```
+
 ## 🛠️ Local Development Setup
 
 ### 1. Personal Finance PWA (`birr-tracker-pwa/` & `Birr_Tracker.html`)
@@ -54,11 +77,12 @@ cd BirrTrackerAndroid
    git checkout -b feat/your-improvement
    ```
 2. Keep changes focused and well-tested across the component you edited.
-3. Make sure `npm run typecheck` passes if you modified `services/web/`.
+3. Run `node tests/run-all.js`, `npm run typecheck` (if you modified `services/web/`), and `./gradlew assembleDebug` (if you modified Android).
 4. Keep offline-first privacy intact:
    - Core features must work without internet access or forced login.
    - Never collect or transmit user financial records externally.
    - Never commit keystores (`*.jks`, `*.keystore`), `.env` files, `local.properties`, or build artifacts.
 5. Open a Pull Request using the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and describe what changed and how you tested it.
+6. Maintainers release Android builds by pushing a `v*` tag or running the **Build Android APK & Release** workflow. Update `CHANGELOG.md` and the Android `versionCode`/`versionName` before releasing.
 
 Thank you for helping build better financial tools! 💚

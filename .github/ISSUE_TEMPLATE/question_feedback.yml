@@ -25,6 +25,7 @@ body:
       options:
         - birr-tracker-pwa (Web / Mobile PWA)
         - Birr_Tracker.html (Standalone HTML)
+        - app_src (Shared app source)
         - BirrTrackerAndroid (Android App)
         - services/web (Ethiopian Small Business Manager)
         - Repository / Docs
