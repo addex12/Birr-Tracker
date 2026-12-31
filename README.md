@@ -141,6 +141,7 @@ Compare every component included in this repository before picking your setup:
 - 🏦 **Ethiopian Accounts Out of the Box:** Pre-loaded with **Cash**, **CBE**, **Telebirr**, **CBE Birr**, **Awash**, **Dashen**, **Abyssinia**, and **Other**, plus custom accounts, opening balances, reconciliation adjustments, and locked reserve pots.
 - 🍲 **Everyday Ethiopian Categories:** *Food & Injera*, *Coffee & Café*, *Transport (Taxi/Bajaj)*, *Rent*, *Electricity & Water*, *Airtime & Data*, *Equb / Edir*, *Church / Mosque / Gifts*, *Education*, *Health*, *Shopping & Clothes*, *Family Support*, *Entertainment*, and *Fees & Charges*.
 - 🗂️ **Category CRUD:** Create, rename (with emoji), or delete expense and income categories from the **More** tab. Entries, budgets, and reports stay linked when a category is edited; deleting a category moves its entries to **Other** and removes its budgets. Duplicate names are blocked and the fallback **Other** category is protected.
+- 🏦 **Bank Account CRUD:** Create, rename, or delete built-in and custom accounts from the **More** tab. Renaming migrates every transaction, transfer, recurring entry, opening balance, reserve, goal, and balance adjustment; unused accounts can be deleted, accounts in use are protected, and the last account cannot be removed.
 - 📅 **Dual Gregorian & Ethiopian Calendar:** Automatically calculates Ethiopian dates (`Meskerem`, `Tikimt`, `Hidar`, `Tahsas`, `Tir`, `Yekatit`, `Megabit`, `Miazia`, `Ginbot`, `Sene`, `Hamle`, `Nehase`, `Pagume`) and exports both in UTF-8 CSV reports for Excel.
 - 🏪 **Bilingual Small Business Manager (`EN` / `አማርኛ`):** Switch seamlessly between **English** and **Amharic** across Dashboard, Sales (`ሽያጭ`), Purchases (`ግዢ`), Inventory (`እቃ ክምችት`), Debts (`ዕዳዎች`), Expenses (`ወጪዎች`), and Reports (`ሪፖርቶች`).
 - 🌗 **Light & Dark Themes:** Comfortable day and night modes with mobile-first bottom tab navigation (`Home`, `History`, `Charts`, `Budgets`, `More`).
@@ -433,6 +434,7 @@ flowchart TB
 - [x] Interactive SVG analytics, budgets, alerts, savings goals & Home/Loan Planner
 - [x] Native Android app (`BirrTrackerAndroid`) with reminders, `Downloads` backup & PDF printing
 - [x] Full category CRUD (create, read, update, delete) for expense and income categories
+- [x] Full bank account CRUD (create, read, rename, delete) with linked-data migration
 - [x] Bilingual (`EN` / `አማርኛ`) Expo + SQLite Small Business Manager (`services/web/`)
 - [x] GitHub CI validation workflow & GitHub Pages PWA deployment workflow
 - [ ] Full Amharic (`አማርኛ`) localization inside `birr-tracker-pwa`

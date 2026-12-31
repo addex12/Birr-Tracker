@@ -10,7 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Interactive GitHub repository setup with live PWA deployment workflow (GitHub Pages), automated CI checks, Dependabot configuration, `CODEOWNERS`, `CHANGELOG.md`, and `.gitattributes`.
 - Question, Feedback & Translation issue form for community engagement.
 - Full **category CRUD** in the Birr Tracker Android app and shared `app_src` app: create, rename (with emoji), and delete expense and income categories from the **More** tab. Renaming keeps entries, budgets, and reports linked; deleting moves affected entries to **Other**, cleans up budgets, blocks duplicate names, and protects the fallback **Other** category.
+- Full **bank account CRUD** in the Birr Tracker Android app and shared `app_src` app: add, rename, and delete accounts (including the built-in `Cash`, `CBE`, `Telebirr`, `CBE Birr`, `Awash`, `Dashen`, `Abyssinia`, and `Other`) from the **More** tab. Renaming migrates every transaction, transfer, recurring entry, opening balance, reserve, goal, and balance adjustment; unused accounts can be deleted, in-use accounts are protected, and the last account cannot be removed.
 - Birr Tracker Android version bumped to **1.1.0** (versionCode 2).
+- Birr Tracker Android version bumped to **1.2.0** (versionCode 3).
 
 ## [1.0.0] - 2026-12-28
 
