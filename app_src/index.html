@@ -395,7 +395,7 @@ var DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],DNF=["Monday","Tuesday","Wedn
 var NEEDS=["food","transport","rent","utility","telecom","health","edu","edir","family"];
 var EP=["#e4572e","#f2b705","#2f80ed","#9b51e0","#17a398","#f2994a","#eb5f9b","#56ccf2","#8d6e63","#7cb342","#5c6bc0","#c0ca33","#78909c","#455a64"];
 var INP=["#2e9e5b","#2f80ed","#9b51e0","#f2b705","#56ccf2","#f2994a","#eb5757","#6fcf97"];
-var TABS=[["ov","Overview",["kpi","ins","ts","div"]],["tr","Trends",["bal","pace","stk","chg","sr"]],["bk","Breakdown",["donut","bud","inc","tags"]],["hb","Habits",["cal","dow","dom","hist"]],["dt","Details",["sc","top","rep","acc"]],["rp","Report",["rpK","rpFlow","rpRisk","rpForecast"]],["ai","Assistant",["aiCoach","aiChat"]],["ec","Economics",["ecC","ecE","ecP","ecB","ecI","ecF","ecL","ecV"]]];
+var TABS=[["ov","Overview",["kpi","ins","ts","div"]],["tr","Trends",["bal","pace","stk","chg","sr"]],["bk","Breakdown",["donut","bud","inc","tags"]],["hb","Habits",["cal","dow","dom","hist"]],["dt","Details",["sc","top","rep","acc"]],["rp","Report",["rpK","rpFlow","rpRisk","rpForecast"]],["ai","Assistant",["aiCoach","aiChat"]],["an","AI Analyses",["aiScore","aiSuite"]],["ec","Economics",["ecC","ecE","ecP","ecB","ecI","ecF","ecL","ecV"]]];
 
 /* ---------- helpers ---------- */
 function pd(s){return new Date(s+"T12:00:00")}
@@ -579,12 +579,384 @@ function aiLocalAnswer(q,D){q=(q||"").toLowerCase();var c=byCat(D.exA),ids=sortK
 hh=H(D,"exA"),top=ids[0],topV=top?c[top]:0,topInfo=top?esc(cn(top))+" at "+fmt(topV)+" Birr ("+pc(topV,expense)+"%)":"no expense category";
 if(/budget|limit|overspend/.test(q)){var budget=0,used=0,over=[];allC().forEach(function(x){var b=+BM()[x[0]]||0;if(b>0){budget+=b;used+=c[x[0]]||0;if((c[x[0]]||0)>b)over.push(cn(x[0]))}});if(!budget)return"No monthly budgets are set. Start with essential categories, such as food, rent, transport, utilities and health, then add limits you can realistically keep.";return"You have "+fmt(budget)+" Birr budgeted and "+fmt(used)+" Birr used. "+(over.length?"Currently exceeded: "+over.slice(0,4).join(", ")+".":"No budgeted category is currently over limit.")+" The clearest next action is to protect any under-budget category before adding new flexible spending."}
 if(/income|salary|earn|source/.test(q)){if(!D.inc.length)return"No income is recorded in this period. Add salary, business income or remittances first; the assistant cannot judge income stability without that data.";var ci=byCat(D.inc),ik=sortK(ci);return"Income is "+fmt(income)+" Birr in this period. "+esc(cn(ik[0],"income"))+" is the largest source at "+pc(ci[ik[0]],income)+"%. "+(ik.length>1?ik.length+" income sources are recorded.":"Consider recording more sources separately so income stability is clearer.")}
-if(/sav|left|net|deficit/.test(q)){if(!income)return"No income is recorded for this period. Record income before using savings or deficit advice.";return"You recorded "+fmt(income)+" Birr income and "+fmt(expense)+" Birr spending, leaving "+sg(net)+" Birr. The savings rate is "+(rate==null?"not available":rate+"%")+". "+(net<0?"The first fix is to close the gap between the largest spending category and a category that can be reduced without blocking essentials.":net/income<.2?"Aim to move at least "+fmt(Math.ceil(income*.2-net))+" Birr/month toward savings to reach 20%.":"Your saving rate meets or exceeds the common 20% reference; keep a fixed monthly transfer rather than saving only what remains.")}
+if(/sav|left|net|deficit/.test(q)&&!/net ?worth|wealth/.test(q)){if(!income)return"No income is recorded for this period. Record income before using savings or deficit advice.";return"You recorded "+fmt(income)+" Birr income and "+fmt(expense)+" Birr spending, leaving "+sg(net)+" Birr. The savings rate is "+(rate==null?"not available":rate+"%")+". "+(net<0?"The first fix is to close the gap between the largest spending category and a category that can be reduced without blocking essentials.":net/income<.2?"Aim to move at least "+fmt(Math.ceil(income*.2-net))+" Birr/month toward savings to reach 20%.":"Your saving rate meets or exceeds the common 20% reference; keep a fixed monthly transfer rather than saving only what remains.")}
 if(/top|largest|category|where/.test(q)){if(!expense)return"There is no expense data in this period. Add expenses and this report will identify the top category, repeats and unusual purchases.";return"The largest expense category is "+topInfo+". "+(ids.length>=3?"The top three categories represent "+pc(c[ids[0]]+c[ids[1]]+c[ids[2]],expense)+"% of spending.":"There are fewer than three categories, so the picture is concentrated by category.")}
 if(/repeat|habit|weekday|weekend|buy/.test(q)){var noSpend=hh.nsd,weekend=0,weekdayCount=0,allDay=hh.cnt.reduce(function(a,b){return a+b},0);if(hh.cnt.length)weekend=hh.tot[5]+hh.tot[6];var wd=hh.tot.reduce(function(a,b,i){return i<5?a+b:a},0);return"You have "+noSpend+" no-spend day"+(noSpend==1?"":"s")+" in this period, with a best streak of "+hh.best+". "+(expense?"Weekend spending is "+fmt(weekend)+" Birr versus "+fmt(wd)+" Birr on weekdays (Mon-Fri).":"No spending pattern is available yet.")+" Use the Habits cards to focus on repeated purchases and high-risk days."}
 if(/forecast|future|next month|projection/.test(q)){var series=reportSeries(6),ivs=series.map(function(x){return x.i}),evs=series.map(function(x){return x.e}),mi=medianA(ivs.filter(function(v){return v>0})),me=medianA(evs.filter(function(v){return v>0}));return"Based on a median of the last six recorded months, a simple next-month estimate is "+fmt(Math.round(mi))+" Birr income and "+fmt(Math.round(me))+" Birr spending. The estimated remainder is "+br(Math.round(mi-me))+". This is a local trend estimate, not a guarantee."}
 if(/account|cash|balance/.test(q)){var b=bal(),total=0;for(var k in b)total+=b[k];return"Recorded account balances currently total "+fmt(total)+" Birr across "+Object.keys(b).length+" accounts. The saved and reserved portion is "+fmt(rsvTot())+" Birr. Use account filters to see which account drives cash flow."}
-var actions=[];if(expense>income&&income>0)actions.push("spending exceeds income");if(top&&pc(topV,expense)>=35)actions.push(topInfo+" is highly concentrated");if(hh.nsd<Math.max(1,Math.round(D.eld*.1)))actions.push("add at least one no-spend day");if(rate!=null&&rate<20)actions.push("the savings rate is below 20%");return"For this period, your main picture is "+fmt(income)+" income, "+fmt(expense)+" spending and "+sg(net)+" remaining"+(rate==null?".":" ("+rate+"% savings rate).")+" Priority: "+(actions.length?actions.join("; ")+".":"keep the current balance and watch for a new category spike.")}
+var ax=aiRun(D),found=null;for(var xi=0;xi<ax.length&&!found;xi++){var kw=ax[xi].k.split("|");for(var wi=0;wi<kw.length;wi++){if(kw[wi]&&q.indexOf(kw[wi])>-1){found=ax[xi];break}}}if(found)return "<b>"+esc(found.ti)+"</b>: "+found.t+" "+(found.a?"Next: "+found.a:"");var actions=[];if(expense>income&&income>0)actions.push("spending exceeds income");if(top&&pc(topV,expense)>=35)actions.push(topInfo+" is highly concentrated");if(hh.nsd<Math.max(1,Math.round(D.eld*.1)))actions.push("add at least one no-spend day");if(rate!=null&&rate<20)actions.push("the savings rate is below 20%");return"For this period, your main picture is "+fmt(income)+" income, "+fmt(expense)+" spending and "+sg(net)+" remaining"+(rate==null?".":" ("+rate+"% savings rate).")+" Priority: "+(actions.length?actions.join("; ")+".":"keep the current balance and watch for a new category spike.")}
+
+/* ===== AI Analyses (on-device, private) ===== */
+function aiName(id,ty){var c=cat(ty||"expense",id);return c[1]+" "+esc(c[2])}
+function aiM(D){if(D._aiM)return D._aiM;var c=byCat(D.exA),p=byCat(D.pexA),ids=sortK(c),pids=sortK(p),h=H(D,"exA"),hi=H(D,"inc"),inc=D.ti,exp=D.teA,net=inc-exp;
+var M={c:c,p:p,ids:ids,pids:pids,h:h,hi:hi,inc:inc,exp:exp,net:net,pexp:D.pte,pinc:D.pti,pnet:D.pti-D.pte,rate:inc?Math.round(net/inc*100):null,prate:D.pti?Math.round((D.pti-D.pte)/D.pti*100):null};
+var bud={total:0,used:0,spend:0,over:[],count:0,overAmt:0};
+allC().forEach(function(x){var b=+BM()[x[0]]||0;if(b>0){var s=c[x[0]]||0;bud.total+=b;bud.used+=s;bud.spend+=s;bud.count++;if(s>b){bud.over.push({id:x[0],name:x[2],b:b,s:s,d:s-b});bud.overAmt+=s-b}}});
+M.bud=bud;
+var ess=0,want=0,social=0,food=0,trans=0,util=0,fees=0,other=0;
+ids.forEach(function(id){var v=c[id];if(NEEDS.indexOf(id)>-1)ess+=v;else want+=v;if(id=="edir"||id=="gift"||id=="family")social+=v;if(id=="food")food+=v;if(id=="transport")trans+=v;if(id=="utility"||id=="telecom")util+=v;if(id=="fees")fees+=v;if(id=="other")other+=v});
+M.ess=ess;M.want=want;M.social=social;M.food=food;M.trans=trans;M.util=util;M.fees=fees;M.other=other;
+var ent=0;ids.forEach(function(id){var q=exp?c[id]/exp:0;if(q>0)ent-=q*Math.log(q)});
+M.diversity=ids.length?Math.exp(ent):0;
+M.top=ids[0]||"";M.topShare=M.top?pc(c[M.top],exp):0;
+var t3=0;ids.slice(0,3).forEach(function(id){t3+=c[id]});M.top3Share=exp?pc(t3,exp):0;
+var accMap={};D.exA.forEach(function(t){accMap[t.acc]=(accMap[t.acc]||0)+t.amt});var aks=sortK(accMap);M.accUsed=aks.length;M.topAcc=aks[0]||"";M.topAccShare=M.topAcc?pc(accMap[M.topAcc],exp):0;
+var b=bal(),total=0,neg=[],zero=[];for(var k in b){total+=b[k]||0;if(b[k]<0)neg.push(k);if(Math.abs(b[k]||0)<.005)zero.push(k)}
+M.bal=b;M.totalBal=total;M.negBal=neg;M.zeroBal=zero;M.rsv=rsvTot();M.avail=r2(total-M.rsv);
+var gt=0,gs=0,due=[];S.goals.forEach(function(g){var sv=gsv(g);gt+=(+g.tgt||0);gs+=Math.min(sv,+g.tgt||0);if(g.date&&sv<g.tgt)due.push(g)});
+M.goalTarget=gt;M.goalSaved=gs;M.goalNeed=goalNeed();M.gcount=S.goals.length;M.goalDue=due.sort(function(a,b){return a.date<b.date?-1:1})[0]||null;
+var ex=D.exA,amts=ex.map(function(t){return t.amt}),mean=avg(amts),sd=Math.sqrt(avg(amts.map(function(a){return(a-mean)*(a-mean)}))),med=medianA(amts);
+M.meanTx=mean;M.sdTx=sd;M.medTx=med;
+M.small=ex.filter(function(t){return t.amt<100});M.smallAmt=sumA(M.small);
+M.round=ex.filter(function(t){return Math.round(t.amt)%100==0});M.roundShare=ex.length?pc(M.round.length,ex.length):0;
+M.outliers=ex.filter(function(t){return sd>0&&t.amt>mean+2*sd});M.outlierAmt=sumA(M.outliers);
+var dg={};ex.concat(D.inc).forEach(function(t){var key=[t.type,t.amt,t.cat,t.acc,t.to||"",t.date,(t.note||"").trim().toLowerCase()].join("|");(dg[key]=dg[key]||[]).push(t)});
+M.dupExtra=0;Object.keys(dg).forEach(function(kk){var n=dg[kk].length;if(n>1)M.dupExtra+=n-1});
+M.noNote=ex.filter(function(t){return !(t.note||"").trim()}).length;
+M.entries=ex.length+D.inc.length;
+M.tagged=ex.concat(D.inc).filter(function(t){return t.tags&&t.tags.length}).length;
+var tags={};ex.concat(D.inc).forEach(function(t){(t.tags||[]).forEach(function(x){tags[x]=(tags[x]||0)+t.amt})});
+var tks=sortK(tags);M.topTag=tks[0]||"";M.topTagAmt=M.topTag?tags[M.topTag]:0;
+var notes={};ex.forEach(function(t){var n=(t.note||"").trim();if(n){var o=notes[n]||(notes[n]={n:n,v:0,c:0});o.v+=t.amt;o.c++}});
+var nks=Object.keys(notes).sort(function(a,b){return notes[b].v-notes[a].v});M.topNote=nks.length?notes[nks[0]]:null;
+M.dowAvg=h.tot.map(function(v,i){return h.cnt[i]?v/h.cnt[i]:0});
+var wkdT=0,wkdD=0,wkeT=0,wkeD=0;for(var di=0;di<7;di++){if(di<5){wkdT+=h.tot[di];wkdD+=h.cnt[di]}else{wkeT+=h.tot[di];wkeD+=h.cnt[di]}}
+M.wkdAvg=wkdD?wkdT/wkdD:0;M.wkeAvg=wkeD?wkeT/wkeD:0;
+var peak=0;for(di=1;di<7;di++)if(M.dowAvg[di]>M.dowAvg[peak])peak=di;M.peakDow=peak;
+var dd={};ex.concat(D.inc).forEach(function(t){dd[t.date]=1});M.loggedDays=Object.keys(dd).length;
+var incDates={};D.inc.forEach(function(t){incDates[t.date]=1});M.paydaySpend=0;M.paydayDays=0;
+var ikeys=Object.keys(incDates);if(ikeys.length){var pdays={};ex.forEach(function(t){for(var oi=0;oi<ikeys.length;oi++){var base=ikeys[oi];if(t.date==base||t.date==addD(base,1)||t.date==addD(base,2)){M.paydaySpend+=t.amt;pdays[t.date]=1;break}}});M.paydayDays=Object.keys(pdays).length}
+M.paydayAvg=M.paydayDays?M.paydaySpend/M.paydayDays:0;
+var scope=S.tx.filter(function(t){return !CS.acc||t.acc==CS.acc||t.to==CS.acc});
+var mm={};scope.forEach(function(t){if(t.type=="transfer")return;var mk=t.date.slice(0,7),r=mm[mk]||(mm[mk]={k:mk,i:0,e:0,n:0});if(t.type=="income")r.i+=t.amt;else{r.e+=t.amt;r.n++}});
+var curk=ym(new Date());var months=Object.keys(mm).sort().filter(function(kk){return kk<curk}).map(function(kk){return mm[kk]});
+M.months=months;
+M.incMonths=months.map(function(x){return x.i}).filter(function(v){return v>0});
+M.expMonths=months.map(function(x){return x.e}).filter(function(v){return v>0});
+M.avgInc=avg(M.incMonths);M.avgExp=avg(M.expMonths);
+M.monthInc=M.avgInc||(D.R.nm?inc/D.R.nm:inc);M.monthExp=M.avgExp||(D.R.nm?exp/D.R.nm:exp);
+M.incCV=coefficientOfVariation(M.incMonths);M.expCV=coefficientOfVariation(M.expMonths);
+M.minInc=M.incMonths.length?Math.min.apply(0,M.incMonths):null;
+var last3=months.slice(-3);M.fcInc=last3.length?avg(last3.map(function(x){return x.i})):M.monthInc;M.fcExp=last3.length?avg(last3.map(function(x){return x.e})):M.monthExp;
+var recTotal=0,rc=0;(S.rec||[]).forEach(function(r){rc++;recTotal+=r.fr=="w"?r.amt*4.33:r.fr=="y"?r.amt/12:r.amt});
+var det=[];try{det=recur()||[]}catch(e){}
+det.forEach(function(r){rc++;recTotal+=r.mo||0});
+M.recTotal=recTotal;M.recCount=rc;
+M.nwNow=nwAt(ym(mon));M.nwPrev=nwAt(mkey(-1));M.nw6=nwAt(mkey(-6));
+M.streak=loggingStreak().count;
+M.elapsedFrac=D.live&&D.R.days?D.eld/D.R.days:1;
+M.catUp=null;M.catDown=null;
+var allids={};ids.forEach(function(id){allids[id]=1});pids.forEach(function(id){allids[id]=1});
+Object.keys(allids).forEach(function(id){var diff=(c[id]||0)-(p[id]||0);if(!M.catUp||diff>M.catUp.d)M.catUp={id:id,d:diff,now:c[id]||0,prev:p[id]||0};if(!M.catDown||diff<M.catDown.d)M.catDown={id:id,d:diff,now:c[id]||0,prev:p[id]||0}});
+var dates=S.tx.map(function(t){return t.date}).sort();M.firstDate=dates.length?dates[0]:"";M.lastDate=dates.length?dates[dates.length-1]:"";
+D._aiM=M;return M}
+var AIA=[
+{g:"Cash flow",i:"💰",t:"Savings rate",k:"saving|savings|rate|surplus",f:function(M,D){
+if(!M.inc)return{s:"i",t:"No income is recorded for this period, so a savings rate cannot be calculated.",a:"Record income first to unlock savings-rate analysis."};
+if(M.rate>=20)return{s:"g",t:"You saved <b>"+fmt(M.net)+" Birr</b> — a <b>"+M.rate+"%</b> savings rate, above the 20% reference.",a:"Move the surplus into a separate savings or reserve account so it is not spent by accident."};
+if(M.rate>=0)return{s:"w",t:"You saved <b>"+fmt(M.net)+" Birr</b> ("+M.rate+"% of income), below the 20% reference.",a:"Set aside about "+fmt(Math.max(0,Math.ceil(M.inc*.2-M.net)))+" Birr more to reach 20%."};
+return{s:"r",t:"Spending exceeded income by <b>"+fmt(-M.net)+" Birr</b> ("+M.rate+"% savings rate).",a:"Close the deficit by trimming the largest flexible category before adding new goals."};
+}},
+{g:"Cash flow",i:"📈",t:"Net cash-flow trend",k:"net trend|cash flow|improving|worse",f:function(M,D){
+if(!D.P||(M.pinc===0&&M.pexp===0))return{s:"i",t:"There is no previous period to compare with yet, so net-trend direction is not available.",a:"Keep recording; the next period comparison will show direction."};
+var d=M.net-M.pnet;
+if(d>=0)return{s:"g",t:"Net cash flow improved by <b>"+fmt(d)+" Birr</b> versus the previous period (now "+sg(M.net)+" Birr).",a:"Protect the change by keeping the categories that improved under their current limits."};
+return{s:"w",t:"Net cash flow fell by <b>"+fmt(-d)+" Birr</b> versus the previous period (now "+sg(M.net)+" Birr).",a:"Find the categories that grew most and set a realistic cap for them."};
+}},
+{g:"Cash flow",i:"💸",t:"Spending growth",k:"spending grew|spending rose|spending growth|increase",f:function(M,D){
+if(!D.P||(!M.pexp&&!M.exp))return{s:"i",t:"No previous-period spending is available for a growth comparison.",a:"Keep recording; growth will appear next period."};
+if(!M.pexp)return{s:"i",t:"Spending this period is <b>"+br(M.exp)+"</b>; there is no previous-period spending to compare.",a:"Keep recording to see a growth rate next period."};
+var diff=M.exp-M.pexp,p=Math.round(diff/M.pexp*100);
+if(diff>0)return{s:p>=20?"w":"i",t:"Spending rose by <b>"+fmt(diff)+" Birr</b> ("+p+"%) versus the previous period.",a:p>=20?"Review the categories that grew most before next period.":"Watch the increase; it is modest."};
+if(diff<0)return{s:"g",t:"Spending fell by <b>"+fmt(-diff)+" Birr</b> ("+Math.abs(p)+"%) versus the previous period.",a:"Keep the limits that produced the reduction."};
+return{s:"i",t:"Spending is unchanged versus the previous period.",a:"Look for small category shifts before they become trends."};
+}},
+{g:"Cash flow",i:"💼",t:"Income growth",k:"income grew|income growth|salary rise|earning",f:function(M,D){
+if(!D.P||(!M.pinc&&!M.inc))return{s:"i",t:"No previous-period income is available for a growth comparison.",a:"Keep recording income each month."};
+if(!M.pinc)return{s:"i",t:"Income this period is <b>"+br(M.inc)+"</b>; there is no previous-period income to compare.",a:"Record income consistently to see growth."};
+var diff=M.inc-M.pinc,p=Math.round(diff/M.pinc*100);
+if(diff>0)return{s:"g",t:"Income rose by <b>"+fmt(diff)+" Birr</b> ("+p+"%) versus the previous period.",a:"Direct part of the extra income to savings or high-interest debt."};
+if(diff<0)return{s:"w",t:"Income fell by <b>"+fmt(-diff)+" Birr</b> ("+Math.abs(p)+"%) versus the previous period.",a:"Adjust flexible spending until income recovers."};
+return{s:"i",t:"Income is unchanged versus the previous period.",a:"Stable income makes monthly planning easier."};
+}},
+{g:"Cash flow",i:"🔥",t:"Daily burn rate",k:"burn|daily pace|per day|quickly",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to measure your daily burn rate."};
+var days=D.eld||D.R.days||1,per=M.exp/days;
+if(D.live){var proj=per*(D.R.days||days),over=proj>M.inc;return{s:over?"w":"g",t:"At the current pace you will spend about <b>"+fmt(Math.round(proj))+" Birr</b> this period ("+fmt(Math.round(per))+" Birr/day).",a:over?"Trim spending to "+fmt(Math.round(Math.max(0,M.inc/(D.R.days||days))))+" Birr/day to finish within income.":"Keep the daily pace around "+fmt(Math.round(per))+" Birr to stay within plan."}}
+return{s:"i",t:"Average daily spending was <b>"+fmt(Math.round(per))+" Birr</b> over "+days+" days.",a:"Use this as your daily reference for the next period."};
+}},
+{g:"Cash flow",i:"🔮",t:"Next-month forecast",k:"forecast|future|next month|projection",f:function(M,D){
+var fi=Math.round(M.fcInc),fe=Math.round(M.fcExp),fn=fi-fe;
+if(!fi&&!fe)return{s:"i",t:"Not enough history for a forecast yet.",a:"Add a few months of income and spending."};
+return{s:fn>=0?"g":"w",t:"Next-month estimate: income <b>"+fmt(fi)+"</b>, spending <b>"+fmt(fe)+"</b>, net <b>"+sg(fn)+"</b> Birr. "+(M.months.length>=3?"Based on your last 3 complete months.":"Based on limited history."),a:fn<0?"Plan a cut of at least "+fmt(-fn)+" Birr in flexible categories.":"Keep a buffer for irregular spending."};
+}},
+{g:"Categories",i:"🏆",t:"Largest category",k:"largest category|top category|biggest category",f:function(M,D){
+if(!M.ids.length)return{s:"i",t:"No expense categories are recorded for this period.",a:"Add expenses to identify your largest category."};
+var id=M.ids[0],sh=M.topShare,sev=sh>=50?"r":sh>=35?"w":"i";
+return{s:sev,t:"Your biggest category is <b>"+aiName(id)+"</b> at <b>"+br(M.c[id])+"</b> ("+sh+"% of spending).",a:sh>=35?"Focus on this category first; a 10% cut saves "+fmt(Math.round(M.c[id]*.1))+" Birr.":"Spending is spread across categories."};
+}},
+{g:"Categories",i:"🧩",t:"Top-three concentration",k:"top three|top 3|concentration|scale",f:function(M,D){
+if(M.ids.length<3)return{s:"i",t:"Fewer than three expense categories are used this period, so concentration is naturally high.",a:"Use more specific categories if spending is being grouped under one."};
+return{s:M.top3Share>=80?"r":M.top3Share>=65?"w":"g",t:"The top 3 categories make up <b>"+M.top3Share+"%</b> of spending.",a:M.top3Share>=65?"Target the top one or two categories first; small cuts elsewhere will matter less.":"Spending is reasonably diversified across categories."};
+}},
+{g:"Categories",i:"🌈",t:"Category diversity",k:"diversity|variety|spread|categories",f:function(M,D){
+if(!M.ids.length)return{s:"i",t:"No expense categories are used yet.",a:"Add expenses to measure category diversity."};
+var eff=M.diversity;return{s:eff>=5?"g":eff>=3?"i":"w",t:"<b>"+M.ids.length+"</b> expense categories were used; effective diversity is about <b>"+eff.toFixed(1)+"</b> (higher means more evenly spread).",a:eff<2.5?"Spending is concentrated in a few categories; focus there for savings.":"Spending is fairly diverse; watch small categories adding up."};
+}},
+{g:"Categories",i:"🚀",t:"Fastest-growing category",k:"growing category|fastest growing|increase by category",f:function(M,D){
+if(!D.P||!M.catUp||M.catUp.d<=0||(!M.catUp.prev&&!M.pexp))return{s:"i",t:"No category increased versus a comparable previous period.",a:"Keep recording to catch increases early."};
+var u=M.catUp,pct=u.prev?Math.round(u.d/u.prev*100):null;
+return{s:pct!=null&&pct>=25?"w":"i",t:"The fastest-growing category is <b>"+aiName(u.id)+"</b>: <b>"+fmt(u.d)+" Birr</b> more than before"+(pct!=null?" ("+pct+"%)":"")+".",a:"Check whether this increase is essential or reversible."};
+}},
+{g:"Categories",i:"📉",t:"Best-reduced category",k:"reduced category|falling category|decreased category|cut back",f:function(M,D){
+if(!D.P||!M.catDown||M.catDown.d>=0)return{s:"i",t:"No expense category decreased versus the previous period.",a:"Look for one category where a small cap could create a cut."};
+var c2=M.catDown,pct=c2.prev?Math.round(-c2.d/c2.prev*100):0;
+return{s:"g",t:"<b>"+aiName(c2.id)+"</b> fell by <b>"+fmt(-c2.d)+" Birr</b>"+(pct?" ("+pct+"%)":"")+" vs the previous period.",a:"Keep the limit that produced this saving."};
+}},
+{g:"Categories",i:"🧱",t:"Essentials vs wants",k:"essential|needs|wants|discretionary",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to split needs and wants."};
+var es=pc(M.ess,M.exp),ws=pc(M.want,M.exp);
+return{s:M.want>M.exp*.4?"w":"g",t:"Essential categories are <b>"+es+"%</b> and flexible wants are <b>"+ws+"%</b> of spending.",a:M.want>M.exp*.4?"Cutting wants by 10% would free "+fmt(Math.round(M.want*.1))+" Birr.":"Keep essentials protected and review wants monthly."};
+}},
+{g:"Categories",i:"🍲",t:"Food & Injera share",k:"food|injera|eat|meal",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to analyze food spending."};
+if(!M.c.food)return{s:"i",t:"No spending in the Food & Injera category this period.",a:"Record food purchases if they are being entered elsewhere."};
+var sh=pc(M.c.food,M.exp);return{s:sh>=45?"w":"i",t:"Food & Injera is <b>"+sh+"%</b> of spending ("+br(M.c.food)+").",a:sh>=45?"Set a weekly food cap to control the largest essential.":"Food is within a moderate share of spending."};
+}},
+{g:"Categories",i:"🚕",t:"Transport share",k:"transport|taxi|bajaj|fuel",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to analyze transport spending."};
+if(!M.c.transport)return{s:"i",t:"No spending in the Transport category this period.",a:"Record transport costs to see their share."};
+var sh=pc(M.c.transport,M.exp);return{s:sh>=25?"w":"i",t:"Transport is <b>"+sh+"%</b> of spending ("+br(M.c.transport)+").",a:sh>=25?"Review frequent routes and share rides where possible.":"Transport is a moderate share of spending."};
+}},
+{g:"Categories",i:"💡",t:"Utilities & telecom share",k:"utility|utilities|telecom|internet|phone bill",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to analyze fixed bills."};
+var v=(M.c.utility||0)+(M.c.telecom||0);if(!v)return{s:"i",t:"No spending in utilities or telecom this period.",a:"Record fixed bills to track them."};
+var sh=pc(v,M.exp);return{s:sh>=25?"w":"i",t:"Utilities and telecom together are <b>"+sh+"%</b> of spending ("+br(v)+").",a:"Review bills and data plans; these are recurring fixed costs."};
+}},
+{g:"Categories",i:"🤝",t:"Social obligations",k:"social|edir|equb|gift|family support",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to analyze social spending."};
+if(!M.social)return{s:"i",t:"No spending in Equb/Edir, gifts or family support this period.",a:"Record these commitments when they happen."};
+var sh=pc(M.social,M.exp);return{s:sh>=20?"w":"i",t:"Social categories (Equb/Edir, gifts, family) are <b>"+sh+"%</b> of spending ("+br(M.social)+").",a:sh>=20?"Budget these contributions before the month starts.":"Social spending is within a manageable share."};
+}},
+{g:"Categories",i:"🧾",t:"Fees & charges share",k:"fees|charges|bank charge|commission",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to analyze fees."};
+if(!M.fees)return{s:"i",t:"No Fees & Charges spending this period.",a:"Record transfer or service fees when they happen."};
+var sh=pc(M.fees,M.exp);return{s:sh>=2?"w":"i",t:"Fees & Charges cost <b>"+br(M.fees)+"</b> ("+sh+"% of spending).",a:sh>=2?"Fees are small but avoidable; consolidate transfers where possible.":"Fees are a small share of spending."};
+}},
+{g:"Categories",i:"📦",t:"Other-category share",k:"other category|miscellaneous|uncategorised|uncategorized",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to see how much is in Other."};
+if(!M.other)return{s:"g",t:"No spending is recorded in the Other category.",a:"Keep categorizing transactions specifically."};
+var sh=pc(M.other,M.exp);return{s:sh>=10?"w":"i",t:"Spending in <b>Other</b> is "+sh+"% of the total ("+br(M.other)+").",a:sh>=10?"Recategorize Other entries to sharpen the analysis.":"Other is a small share of spending."};
+}},
+{g:"Habits",i:"🎉",t:"Weekend spending",k:"weekend|saturday|sunday|days off",f:function(M,D){
+if(!M.exp||(!M.h.cnt[5]&&!M.h.cnt[6]))return{s:"i",t:"Not enough weekend days in this period for a weekend comparison.",a:"Try a longer period."};
+var wd=M.wkdAvg,we=M.wkeAvg,prem=wd?Math.round((we-wd)/wd*100):0;
+return{s:prem>=30?"w":prem<=-20?"g":"i",t:"Average weekend spending is <b>"+fmt(Math.round(we))+" Birr/day</b> versus <b>"+fmt(Math.round(wd))+"</b> on weekdays"+(prem?" ("+(prem>0?"+":"")+prem+"%)":"")+".",a:prem>=30?"Plan weekend activities with a cash envelope.":"Weekend spending is close to weekday spending."};
+}},
+{g:"Habits",i:"📅",t:"Peak spending weekday",k:"peak day|which weekday|best day|most spending day of week",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to find your peak weekday."};
+var names=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],nm=names[M.peakDow],v=M.dowAvg[M.peakDow];
+return{s:"i",t:"Your highest average spending day is <b>"+nm+"</b> at <b>"+fmt(Math.round(v))+" Birr/day</b>.",a:"Schedule big purchases away from "+nm+"."};
+}},
+{g:"Habits",i:"🌊",t:"Daily spending volatility",k:"volatile|volatility|irregular|consistent",f:function(M,D){
+if(!M.exp||!M.h.mean)return{s:"i",t:"No daily spending pattern is available yet.",a:"Log daily purchases to measure volatility."};
+var cv=M.h.sd/M.h.mean;return{s:cv>=1.2?"w":cv<=.5?"g":"i",t:"Daily spending volatility is <b>"+cv.toFixed(2)+"</b> (mean "+fmt(Math.round(M.h.mean))+" Birr, variation "+fmt(Math.round(M.h.sd))+" Birr).",a:cv>=1.2?"Irregular days make budgets harder; set a daily cap.":"Your daily spending is relatively predictable."};
+}},
+{g:"Habits",i:"🧘",t:"No-spend days",k:"no-spend|no spend|zero spend",f:function(M,D){
+if(!M.exp&&!D.inc.length)return{s:"i",t:"No entries are recorded for this period.",a:"Start logging to track no-spend days."};
+var el=D.eld||D.R.days||1,ns=M.h.nsd,sh=pc(ns,el);
+return{s:sh>=20?"g":ns===0?"w":"i",t:"You had <b>"+ns+"</b> no-spend day"+(ns==1?"":"s")+" out of "+el+" elapsed days (best streak "+M.h.best+").",a:ns===0?"Try one planned no-spend day this week.":"Repeat the conditions that created your no-spend days."};
+}},
+{g:"Habits",i:"💥",t:"Biggest spending day",k:"biggest day|largest day|highest spend day",f:function(M,D){
+if(!M.h.mx)return{s:"i",t:"No single-day spending peak is recorded yet.",a:"Log daily expenses to see your highest-spend day."};
+var sh=pc(M.h.mx,M.exp);return{s:sh>=40?"w":"i",t:"Your highest-spending day was <b>"+dLab(M.h.mxd)+"</b> at <b>"+br(M.h.mx)+"</b> ("+sh+"% of period spending).",a:sh>=40?"Split that day’s purchases or delay non-urgent ones.":"No single day dominates your spending."};
+}},
+{g:"Habits",i:"🪙",t:"Small purchases",k:"small purchase|under 100|tiny|micro",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to analyze small purchases."};
+var n=M.small.length,amt=M.smallAmt,sh=pc(amt,M.exp);
+return{s:sh>=25?"w":"i",t:"<b>"+n+"</b> purchases under 100 Birr total <b>"+br(amt)+"</b> ("+sh+"% of spending).",a:sh>=25?"Small purchases add up; set a daily incidentals cap.":"Small purchases are not a major share of spending."};
+}},
+{g:"Habits",i:"🔢",t:"Round-number bias",k:"round number|exact hundred|rounded",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to check for round-number estimates."};
+var sh=M.roundShare;return{s:sh>=70?"w":"i",t:"<b>"+sh+"%</b> of expense entries are exact hundreds of Birr (e.g. 100, 200).",a:sh>=70?"Record the exact amount paid; round numbers can hide real totals.":"Amounts look precise enough for analysis."};
+}},
+{g:"Habits",i:"📝",t:"Logging consistency",k:"streak|logging|record every day|consistency",f:function(M,D){
+if(!M.entries&&!S.tx.length)return{s:"i",t:"No entries are recorded yet.",a:"Log every purchase to build a complete picture."};
+var el=D.eld||D.R.days||1,cov=pc(M.loggedDays,el);
+return{s:cov>=60?"g":cov>=30?"i":"w",t:"Entries were recorded on <b>"+M.loggedDays+" of "+el+"</b> elapsed days ("+cov+"%). Current logging streak: <b>"+M.streak+"</b> day"+(M.streak==1?"":"s")+".",a:cov<60?"Log every purchase, even small ones, for a complete picture.":"Keep the logging habit; consistency improves forecasts."};
+}},
+{g:"Habits",i:"🗒️",t:"Note coverage",k:"note|notes|merchant",f:function(M,D){
+if(!D.exA.length)return{s:"i",t:"No expense entries to check for notes.",a:"Add expenses first."};
+var withNote=D.exA.length-M.noNote,pct=pc(withNote,D.exA.length);
+return{s:pct>=50?"g":"i",t:"<b>"+withNote+"</b> of "+D.exA.length+" expense entries have a note ("+pct+"%).",a:pct<50?"Add short notes to repeated merchants to improve pattern detection.":"Notes are detailed enough for merchant-level analysis."};
+}},
+{g:"Habits",i:"🏷️",t:"Tag usage",k:"tag|tags|label",f:function(M,D){
+if(!M.entries)return{s:"i",t:"No entries to check for tags.",a:"Add transactions first."};
+var pt=pc(M.tagged,M.entries);
+return{s:pt>=30?"g":"i",t:"<b>"+M.tagged+"</b> of "+M.entries+" entries are tagged ("+pt+"%)"+(M.topTag?"; top tag <b>#"+esc(M.topTag)+"</b> covers "+br(M.topTagAmt):"")+".",a:pt<30?"Use tags like #family or #work to separate purposes.":"Tags are being used; review the top tag for hidden cost."};
+}},
+{g:"Habits",i:"📆",t:"Payday effect",k:"payday|salary day|after salary|after income",f:function(M,D){
+if(!D.inc.length)return{s:"i",t:"No income is recorded in this period, so payday timing cannot be analyzed.",a:"Record income dates to see spending spikes after payday."};
+var base=M.exp/(D.eld||D.R.days||1);
+if(!M.paydayDays||!base)return{s:"i",t:"Not enough spending data around income days.",a:"Keep logging around payday."};
+var ratio=M.paydayAvg/base;
+return{s:ratio>=1.5?"w":"i",t:"In the 3 days after income, spending averaged <b>"+fmt(Math.round(M.paydayAvg))+" Birr/day</b> versus <b>"+fmt(Math.round(base))+"</b> overall.",a:ratio>=1.5?"Pre-commit part of payday income to savings before spending starts.":"No strong payday-spending spike detected."};
+}},
+{g:"Habits",i:"🔁",t:"Recurring commitments",k:"recurring|subscription|bill|fixed payment",f:function(M,D){
+if(!M.recTotal)return{s:"i",t:"No recurring payments are set or detected yet.",a:"Set recurring entries for rent, bills and subscriptions."};
+var sh=M.monthInc?pc(M.recTotal,M.monthInc):0;
+return{s:sh>=40?"r":sh>=25?"w":"i",t:"Recurring commitments total about <b>"+br(M.recTotal)+" per month</b> ("+sh+"% of average income) across "+M.recCount+" item"+(M.recCount==1?"":"s")+".",a:sh>=25?"Review subscriptions and fixed bills; cancel anything unused.":"Recurring load is manageable."};
+}},
+{g:"Budgets",i:"🎯",t:"Budget coverage",k:"budget coverage|covered by budget",f:function(M,D){
+if(!M.bud.count)return{s:"i",t:"No category budgets are set yet.",a:"Set at least a few budgets for your main categories."};
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to measure budget coverage."};
+var sh=pc(M.bud.spend,M.exp);
+return{s:sh>=70?"g":sh>=40?"i":"w",t:"Budgets cover <b>"+sh+"%</b> of this period’s spending ("+br(M.bud.total)+" budgeted).",a:sh<40?"Add budgets to the categories that drive most spending.":"Most spending is under a budget; review unused budget lines."};
+}},
+{g:"Budgets",i:"✅",t:"Budget adherence",k:"adherence|within budget|over budget categories",f:function(M,D){
+if(!M.bud.count)return{s:"i",t:"No category budgets are set yet.",a:"Set budgets to track adherence."};
+var over=M.bud.over.length;
+if(!over)return{s:"g",t:"All <b>"+M.bud.count+"</b> budgeted categories are within budget.",a:"Keep the current limits; review them at the start of each month."};
+return{s:over>=3?"r":"w",t:"<b>"+over+"</b> of "+M.bud.count+" budgeted categories are over budget: "+M.bud.over.slice(0,3).map(function(x){return aiName(x.id)}).join(", ")+(over>3?" and others":"")+".",a:"Cut spending in the over-budget categories first; total excess is "+br(M.bud.overAmt)+"."};
+}},
+{g:"Budgets",i:"⚠️",t:"Budget pace risk",k:"budget risk|on pace|will exceed|budget pace",f:function(M,D){
+if(!M.bud.count)return{s:"i",t:"No category budgets are set yet.",a:"Set budgets to monitor pace risk."};
+if(!D.live)return{s:"i",t:"This period is complete, so budget-pace risk is not needed.",a:"Switch to the current month to see pace risk."};
+var r=[];allC().forEach(function(x){var b=+BM()[x[0]]||0,s=M.c[x[0]]||0;if(b&&s<=b&&M.elapsedFrac>0&&s/M.elapsedFrac>b)r.push(x[0])});
+if(!r.length)return{s:"g",t:"No budgeted category is currently on pace to exceed its budget.",a:"Keep daily spending under the remaining limits."};
+return{s:"r",t:"<b>"+r.length+"</b> budgeted categor"+(r.length==1?"y is":"ies are")+" on pace to exceed budget before the month ends: "+r.slice(0,4).map(function(id){return aiName(id)}).join(", ")+".",a:"Slow these categories to their remaining daily allowance."};
+}},
+{g:"Budgets",i:"📌",t:"Unbudgeted spending",k:"unbudgeted|no budget|without budget",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to find unbudgeted spending."};
+var ids=M.ids.filter(function(id){return !(+BM()[id]||0)});
+if(!ids.length)return{s:"g",t:"Every expense category with spending this period has a budget.",a:"Continue reviewing budgets monthly."};
+var top=ids[0],amt=M.c[top],um=M.exp-M.bud.spend,sh=pc(um,M.exp);
+return{s:sh>=20?"w":"i",t:"<b>"+br(um)+"</b> of spending ("+sh+"%) is in categories without budgets; the largest is <b>"+aiName(top)+"</b> ("+br(amt)+").",a:"Set a budget for "+aiName(top)+" first."};
+}},
+{g:"Budgets",i:"🚨",t:"Over-budget amount",k:"over-budget|over budget|exceeded budget|overspent",f:function(M,D){
+if(!M.bud.count)return{s:"i",t:"No category budgets are set yet.",a:"Set budgets to monitor overruns."};
+if(!M.bud.over.length)return{s:"g",t:"No category is over budget this period.",a:"Keep the limits; check them before next month starts."};
+return{s:M.bud.over.length>=3?"r":"w",t:"Over-budget categories exceed their limits by a combined <b>"+br(M.bud.overAmt)+"</b>.",a:"Cover the excess by trimming flexible spending or adjusting the budget if it is unrealistic."};
+}},
+{g:"Budgets",i:"📊",t:"Budget utilization",k:"budget utilized|budget used|budget performance",f:function(M,D){
+if(!M.bud.total)return{s:"i",t:"No category budgets are set yet.",a:"Set budgets to see utilization."};
+var u=pc(M.bud.used,M.bud.total),el=Math.round(M.elapsedFrac*100);
+return{s:u>100?"r":(D.live&&u>el+10)?"w":"i",t:"Overall budget utilization is <b>"+u+"%</b> ("+br(M.bud.used)+" of "+br(M.bud.total)+"); "+el+"% of the period has elapsed.",a:D.live&&u>el+10?"Slow down so spending matches the remaining days.":"Track to plan; compare category-level pace."};
+}},
+{g:"Income",i:"🏦",t:"Income sources",k:"income sources|source of income|income diversification",f:function(M,D){
+if(!M.inc)return{s:"i",t:"No income is recorded for this period.",a:"Record income to analyze income sources."};
+var ci=byCat(D.inc),ik=sortK(ci),top=ik[0],sh=pc(ci[top],M.inc);
+return{s:ik.length>=2?"g":"i",t:"<b>"+ik.length+"</b> income source"+(ik.length==1?"":"s")+" are recorded; <b>"+aiName(top,"income")+"</b> provides <b>"+sh+"%</b> of income.",a:sh>=80?"A single income source is risky; build a second stream or a larger buffer.":"Multiple sources reduce income risk; keep them recorded separately."};
+}},
+{g:"Income",i:"📉",t:"Income stability",k:"income stability|stable income|income varies",f:function(M,D){
+if(M.months.length<3||M.incCV==null)return{s:"i",t:"Needs at least 3 complete months with income to judge stability.",a:"Keep recording income each month."};
+var cv=M.incCV;
+return{s:cv<=.15?"g":cv<=.35?"i":"w",t:"Income varied by about <b>"+Math.round(cv*100)+"%</b> across "+M.incMonths.length+" complete months (coefficient of variation).",a:cv>.35?"Keep fixed costs below your lowest-income month.":"Income is relatively predictable; you can plan fixed commitments."};
+}},
+{g:"Income",i:"🛟",t:"Lowest income month",k:"lowest income|income floor|worst month",f:function(M,D){
+if(!M.incMonths.length)return{s:"i",t:"No complete months with income are available yet.",a:"Keep recording income."};
+var lo=M.minInc,av=M.avgInc;
+return{s:lo<av*.7?"w":"g",t:"Lowest complete-month income was <b>"+br(lo)+"</b>; average is <b>"+br(av)+"</b>.",a:lo<av*.7?"Keep essential fixed costs under "+br(lo)+" so low-income months stay safe.":"A stable income floor supports bigger fixed commitments."};
+}},
+{g:"Forecast & risk",i:"🛡️",t:"Emergency runway",k:"runway|emergency fund|emergency|buffer",f:function(M,D){
+if(!M.monthExp)return{s:"i",t:"No monthly expense history to measure runway.",a:"Add a few months of spending."};
+var mo=M.avail/M.monthExp;
+return{s:mo>=6?"g":mo>=3?"w":"r",t:"Available balance ("+br(M.avail)+") covers about <b>"+mo.toFixed(1)+" months</b> of average spending ("+br(M.monthExp)+"/month).",a:mo<3?"Build an emergency fund to at least 3 months of spending.":"Emergency runway is adequate; revisit if spending rises."};
+}},
+{g:"Forecast & risk",i:"🔒",t:"Reserve coverage",k:"reserve|set aside|locked money",f:function(M,D){
+if(!M.rsv)return{s:"i",t:"No money is set aside as reserves yet.",a:"Use the Set aside feature to build a reserve."};
+var mo=M.monthExp?M.rsv/M.monthExp:0;
+return{s:mo>=3?"g":mo>=1?"i":"w",t:"Reserved money totals <b>"+br(M.rsv)+"</b> ("+pc(M.rsv,M.totalBal||0)+"% of balances), equal to <b>"+mo.toFixed(1)+" months</b> of spending.",a:mo<1?"Set aside a small amount each payday to build a reserve.":"Reserve coverage is building; keep it separate from spendable cash."};
+}},
+{g:"Forecast & risk",i:"🏚️",t:"Debt pressure",k:"debt|owe|borrow|loan",f:function(M,D){
+if(!M.debt)return{s:"g",t:"No debt is recorded in the app.",a:"Keep it that way; track any new borrowing here."};
+var ratio=M.monthInc?M.debt/M.monthInc:null;
+return{s:ratio>6?"r":ratio>3?"w":"i",t:"Debt of <b>"+br(M.debt)+"</b> equals "+(ratio!=null?ratio.toFixed(1)+" months of average income":"an unknown share of income")+".",a:ratio>3?"Prioritize paying down high-interest debt before new goals.":"Debt is within a manageable range; keep payments on schedule."};
+}},
+{g:"Forecast & risk",i:"📈",t:"Net-worth trend",k:"net worth|wealth|networth",f:function(M,D){
+if(!S.tx.length&&!S.goals.length)return{s:"i",t:"No data to calculate net worth yet.",a:"Add accounts, balances or transactions."};
+var d1=M.nwNow-M.nwPrev,d6=M.nwNow-M.nw6;
+return{s:d1>=0?"g":"w",t:"Net worth is <b>"+br(M.nwNow)+"</b>; it changed by <b>"+sg(d1)+"</b> in the last month and <b>"+sg(d6)+"</b> over six months.",a:d1<0?"Check which account or category caused the drop.":"Keep savings goals and debt under review."};
+}},
+{g:"Forecast & risk",i:"🎯",t:"Goal progress",k:"goal progress|goals|goal",f:function(M,D){
+if(!M.gcount)return{s:"i",t:"No savings goals are set.",a:"Add a goal with a target amount."};
+var p=M.goalTarget?pc(M.goalSaved,M.goalTarget):0;
+return{s:p>=50?"g":p>0?"i":"w",t:"Goals saved: <b>"+br(M.goalSaved)+"</b> of "+br(M.goalTarget)+" ("+p+"%) across "+M.gcount+" goal"+(M.gcount==1?"":"s")+".",a:p<50?"Automate a small monthly transfer toward the nearest goal.":"Progress is healthy; protect goal money from daily spending."};
+}},
+{g:"Forecast & risk",i:"⏳",t:"Goal deadline gap",k:"goal deadline|target date|goal timeline",f:function(M,D){
+if(!M.gcount)return{s:"i",t:"No savings goals are set.",a:"Add a goal with a target date."};
+if(!M.goalDue)return{s:"i",t:"No goal has both a target date and a remaining balance.",a:"Set a target date on a goal to see the monthly gap."};
+var gn=M.goalNeed,sur=Math.max(0,M.monthInc-M.monthExp);
+return{s:gn>sur?"w":"g",t:"Dated goals require about <b>"+br(Math.round(gn))+" per month</b>; average monthly surplus is <b>"+br(Math.round(sur))+"</b>.",a:gn>sur?"Extend a deadline or reduce a target; the current plan is short by "+br(Math.round(gn-sur))+" per month.":"Your surplus covers the current dated goals."};
+}},
+{g:"Forecast & risk",i:"🏧",t:"Payment account focus",k:"account focus|which account|account concentration",f:function(M,D){
+if(!M.accUsed)return{s:"i",t:"No spending is available to analyze by account.",a:"Add expenses and account data."};
+return{s:M.topAccShare>=80?"w":"i",t:"<b>"+esc(M.topAcc)+"</b> carries <b>"+M.topAccShare+"%</b> of spending; "+M.accUsed+" account"+(M.accUsed==1?" is":"s are")+" used for expenses.",a:M.topAccShare>=80?"Spread spending across accounts or review that account’s balance.":"Spending is spread across accounts."};
+}},
+{g:"Anomalies & data",i:"🔎",t:"Unusually large entries",k:"outlier|unusual|anomaly|large expense|suspicious",f:function(M,D){
+if(!M.exp)return{s:"i",t:"No spending is recorded for this period.",a:"Add expenses to flag unusually large entries."};
+if(!M.outliers.length)return{s:"g",t:"No expense is more than 2 standard deviations above the average entry ("+br(Math.round(M.meanTx))+").",a:"Keep recording; outliers will be flagged as spending grows."};
+return{s:"w",t:"<b>"+M.outliers.length+"</b> unusually large expense"+(M.outliers.length==1?"":"s")+" total <b>"+br(M.outlierAmt)+"</b> (average entry is "+br(Math.round(M.meanTx))+").",a:"Review whether these were planned or one-off purchases."};
+}},
+{g:"Anomalies & data",i:"💳",t:"Largest single expense",k:"largest single|biggest purchase|single expense|one purchase",f:function(M,D){
+if(!D.exA.length)return{s:"i",t:"No expense entries this period.",a:"Add expenses to see your largest purchase."};
+var big=D.exA.slice().sort(function(a,b){return b.amt-a.amt})[0],sh=pc(big.amt,M.exp);
+return{s:sh>=40?"w":"i",t:"Largest single expense: <b>"+br(big.amt)+"</b> on "+dLab(big.date)+" in "+aiName(big.cat)+" ("+sh+"% of period spending).",a:sh>=40?"Consider whether this can be planned or split next time.":"No single purchase dominates your spending."};
+}},
+{g:"Anomalies & data",i:"🧐",t:"Possible duplicates",k:"duplicate|double entry|same amount|copy",f:function(M,D){
+if(M.dupExtra<=0)return{s:"g",t:"No duplicate-looking entries were found in this period.",a:"Keep notes specific to make future duplicate checks accurate."};
+return{s:"w",t:"<b>"+M.dupExtra+"</b> possible duplicate entr"+(M.dupExtra==1?"y has":"ies have")+" the same date, amount, category, account and note.",a:"Open History and confirm before deleting anything."};
+}},
+{g:"Anomalies & data",i:"🚩",t:"Negative balances",k:"negative balance|overdrawn|below zero",f:function(M,D){
+if(!M.negBal.length)return{s:"g",t:"No account has a negative balance.",a:"Balances are positive; keep reconciliation current."};
+return{s:"r",t:"<b>"+M.negBal.length+"</b> account"+(M.negBal.length==1?" is":"s are")+" negative: "+M.negBal.slice(0,4).map(function(a){return esc(a)+" ("+br(M.bal[a])+")"}).join(", ")+".",a:"Add opening balances or reconcile the account to the real bank balance."};
+}},
+{g:"Anomalies & data",i:"😴",t:"Idle accounts",k:"idle account|zero balance|unused account",f:function(M,D){
+if(!M.zeroBal.length)return{s:"g",t:"Every account holds a non-zero balance.",a:"No idle accounts to review."};
+return{s:"i",t:"<b>"+M.zeroBal.length+"</b> account"+(M.zeroBal.length==1?" holds":"s hold")+" a zero balance: "+M.zeroBal.slice(0,5).map(function(a){return esc(a)}).join(", ")+".",a:"Delete unused accounts or set their opening balance."};
+}},
+{g:"Anomalies & data",i:"📋",t:"Most expensive note",k:"most expensive note|top note|merchant",f:function(M,D){
+if(!D.exA.length)return{s:"i",t:"No expense entries this period.",a:"Add expenses with notes."};
+if(!M.topNote)return{s:"i",t:"No expense notes were recorded this period.",a:"Add short notes to see your most expensive habits."};
+var n=M.topNote;
+return{s:"i",t:"The most expensive note is <b>"+esc(n.n)+"</b>: <b>"+br(n.v)+"</b> across "+n.c+" entr"+(n.c==1?"y":"ies")+".",a:"Check whether this pattern is fixed or something you can reduce."};
+}},
+{g:"Anomalies & data",i:"🗂️",t:"Data coverage",k:"history|how much data|months of data|coverage",f:function(M,D){
+if(!S.tx.length)return{s:"i",t:"No transactions are recorded yet.",a:"Add a few months of entries for meaningful analysis."};
+var span=M.months.length;
+return{s:span>=3?"g":"i",t:"History covers <b>"+span+"</b> complete month"+(span==1?"":"s")+" ("+(M.firstDate?dLab(M.firstDate):"—")+" to "+(M.lastDate?dLab(M.lastDate):"—")+") and <b>"+M.entries+"</b> entries in this period.",a:span<3?"A few more months of entries will make forecasts and stability checks more reliable.":"History is long enough for meaningful trend analysis."};
+}}
+];
+function aiRun(D){if(D._an)return D._an;var M=aiM(D),out=[];AIA.forEach(function(a){var r;try{r=a.f(M,D)}catch(e){r={s:"i",t:"This analysis could not run with the current data.",a:""}}if(r&&r.t)out.push({g:a.g,ic:a.i,ti:a.t,se:r.s||"i",t:r.t,a:r.a||"",k:a.k||""})});D._an=out;return out}
+CARDS.aiScore=function(D){var M=aiM(D),an=aiRun(D),h=ttl("AI financial health","","On-device analysis of savings, budgets, income, debt, goals, habits and accounts.");
+if(!S.tx.length)return h+emptyM("Add transactions to unlock the AI health score and analyses.");
+var parts=[];
+parts.push({l:"Savings",v:M.inc?Math.max(0,Math.min(20,M.rate)):0,m:20});
+parts.push({l:"Budgets",v:M.bud.count?Math.max(0,15*(1-M.bud.over.length/M.bud.count)):0,m:15});
+parts.push({l:"Concentration",v:M.exp?Math.max(0,Math.min(10,10*(1-Math.max(0,M.topShare-25)/50))):0,m:10});
+parts.push({l:"Income stability",v:M.incCV==null?0:Math.max(0,Math.min(15,15*(1-Math.max(0,M.incCV-.15)/.5))),m:15});
+parts.push({l:"Emergency runway",v:M.monthExp?Math.max(0,Math.min(15,(M.avail/M.monthExp)/6*15)):0,m:15});
+parts.push({l:"Debt",v:M.debt?Math.max(0,Math.min(10,10*(1-Math.min(1,M.debt/(M.monthInc||1))/6))):10,m:10});
+parts.push({l:"Goals",v:M.goalTarget?Math.min(5,5*(M.goalSaved/M.goalTarget)):0,m:5});
+parts.push({l:"Volatility",v:M.h.mean?Math.max(0,Math.min(5,5*(1-Math.max(0,(M.h.sd/M.h.mean)-.5)/1))):0,m:5});
+parts.push({l:"Logging",v:D.eld?Math.min(5,5*M.loggedDays/D.eld):0,m:5});
+var recShare=M.monthInc?M.recTotal/M.monthInc:0;
+parts.push({l:"Recurring load",v:Math.max(0,Math.min(5,5*(1-Math.max(0,recShare-.2)/.3))),m:5});
+var score=Math.round(parts.reduce(function(s,p){return s+p.v},0));
+var band=score>=80?"Strong":score>=60?"Stable":score>=40?"Needs attention":"At risk";
+h+="<div class='row sp'><div><div class='mu'>AI health score</div><div class='"+(score>=60?"in":score>=40?"":"out")+"' style='font-size:40px;font-weight:800'>"+score+"<span class='mu'>/100</span></div><div class='mu'>"+band+"</div></div><div style='text-align:right'><div class='mu'>Analyses</div><b>"+an.length+"</b><div class='mu'>"+an.filter(function(x){return x.se=="r"}).length+" risks · "+an.filter(function(x){return x.se=="w"}).length+" warnings</div></div></div>";
+h+="<div class='bar' style='margin:8px 0 12px'><i style='width:"+Math.max(0,Math.min(100,score))+"%'></i></div>";
+parts.forEach(function(p){var pr=p.m?Math.round(p.v/p.m*100):0;h+="<div style='margin-bottom:7px'><div class='row sp'><span class='mu'>"+p.l+"</span><span class='mu'>"+Math.round(p.v)+" / "+p.m+"</span></div><div class='bar'><i style='width:"+pr+"%'></i></div></div>"});
+h+="<div class='mu' style='margin-top:8px'>This score is a local heuristic, not a credit score. It uses only selected-period on-device data.</div>";
+return h};
+CARDS.aiSuite=function(D){var an=aiRun(D),h=ttl("AI analyses","","On-device AI scanned your selected period across "+an.length+" checks. Your data never leaves this phone.");
+if(!S.tx.length)return h+emptyM("Add income and expense entries to generate AI analyses.");
+var r=an.filter(function(x){return x.se=="r"}).length,w=an.filter(function(x){return x.se=="w"}).length,g=an.filter(function(x){return x.se=="g"}).length,ii=an.filter(function(x){return x.se=="i"}).length;
+h+="<button class='btn g sm' data-ch='tab:ai' style='margin-bottom:8px'>💬 Ask the AI assistant</button>";
+h+="<div class='mu' style='margin-bottom:10px'><b>"+an.length+"</b> analyses: <b class='out'>"+r+" risks</b>, <b>"+w+" warnings</b>, "+g+" positive signals, "+ii+" informational.</div>";
+var group="";an.forEach(function(x){if(x.g!=group){group=x.g;h+="<div class='mu' style='margin:14px 0 6px;font-weight:700;font-size:14px'>"+group+"</div>"}var cls=x.se=="g"?"g":x.se=="w"?"w":x.se=="r"?"r":"";var lab=x.se=="g"?"Good":x.se=="w"?"Watch":x.se=="r"?"Risk":"Info";h+="<div class='al "+cls+"' style='margin-bottom:8px'><div class='row sp'><b>"+x.ic+" "+esc(x.ti)+"</b><span class='mu'>"+lab+"</span></div><div style='margin-top:3px'>"+x.t+"</div>"+(x.a?"<div class='mu' style='margin-top:4px'>Next: "+x.a+"</div>":"")+"</div>"});
+h+="<div class='mu' style='margin-top:10px'>These analyses run offline using local heuristics. They are guidance, not financial advice.</div>";
+return h};
 
 CARDS.aiCoach=function(D){var c=byCat(D.exA),ids=sortK(c),income=D.ti,expense=D.teA,net=income-expense,hh=H(D,"exA"),actions=[];
 if(!income&&!expense)return ttl("AI money coach","","Free, private analysis generated on this device.")+emptyM("Add income and expense entries to receive recommendations.");
@@ -595,8 +967,9 @@ if(hh.nsd>0)actions.push(["g","Use your no-spend success","You already had "+hh.
 if(!actions.length)actions.push(["g","Maintain the balance","Your current structure is stable enough to keep. Review this report monthly and protect emergency savings."]);
 return ttl("AI money coach","","Free, private analysis generated on this device.")+actions.slice(0,4).map(function(a){return'<div class="al '+a[0]+'"><b>'+a[1]+'</b><div class="mu" style="margin-top:3px">'+a[2]+'</div></div>'}).join("")};
 
-CARDS.aiChat=function(D){var h=ttl("Ask about your money","","A local assistant, not a cloud AI. Your financial data stays on this phone.");
-h+='<div class="chips"><button data-ch="aiq:Where should I cut spending?">Cut spending</button><button data-ch="aiq:Can I save enough?">Can I save?</button><button data-ch="aiq:Forecast next month">Forecast</button><button data-ch="aiq:My biggest category">Biggest category</button><button data-ch="aiq:Check my budgets">Budgets</button><button data-ch="aiq:How stable is my income?">Income stability</button></div>';
+CARDS.aiChat=function(D){var h=ttl("Ask about your money","","A local assistant powered by on-device AI analyses. Your financial data stays on this phone.");
+h+='<div class="row" style="margin-bottom:8px"><button class="btn g sm" data-ch="tab:an">🤖 Open all AI analyses</button></div>';
+h+='<div class="chips"><button data-ch="aiq:Where should I cut spending?">Cut spending</button><button data-ch="aiq:Can I save enough?">Can I save?</button><button data-ch="aiq:Forecast next month">Forecast</button><button data-ch="aiq:My biggest category">Biggest category</button><button data-ch="aiq:Check my budgets">Budgets</button><button data-ch="aiq:How stable is my income?">Income stability</button><button data-ch="aiq:Emergency fund">Emergency fund</button><button data-ch="aiq:Unusual expenses">Unusual expenses</button><button data-ch="aiq:Goal progress">Goal progress</button><button data-ch="aiq:Possible duplicates">Duplicates</button><button data-ch="aiq:Net worth trend">Net worth</button><button data-ch="aiq:Recurring commitments">Recurring bills</button></div>';
 h+='<div class="row"><input id="aiq" placeholder="Ask: Why am I overspending?" style="margin:0"><button class="btn sm" id="aisend" style="flex:none">Ask</button></div>';
 if(AIH.length){h+='<div style="margin-top:10px">'+AIH.slice(-6).map(function(x){return'<div class="al"><b>You:</b> '+esc(x.q)+'</div><div class="al g"><b>Assistant:</b> '+x.a+'</div>'}).join("")+'</div>'}else h+='<div class="mu" style="margin-top:10px">Try a question above. Answers use only the selected period, account and on-device transaction history.</div>';return h};
 
