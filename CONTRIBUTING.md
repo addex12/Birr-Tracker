@@ -63,7 +63,7 @@ npm start
 
 ### 3. Android App (`BirrTrackerAndroid/`)
 
-Requires JDK 17 and Android SDK (API 34):
+Requires JDK 17 and Android SDK (API 34). Make sure `JAVA_HOME` points to JDK 17:
 
 ```bash
 cd BirrTrackerAndroid

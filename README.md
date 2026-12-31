@@ -189,7 +189,7 @@ No Node.js, Python, or web server required:
 
 **Fastest install:** Download the latest signed debug APK from the **[Releases page](https://github.com/addex12/Birr-Tracker/releases/latest)**.
 
-**Build from source — prerequisites:** JDK 17 and Android SDK (API 34).
+**Build from source — prerequisites:** JDK 17 and Android SDK (API 34). Make sure `JAVA_HOME` points to JDK 17 (the build no longer pins a machine-specific JDK path).
 
 ```bash
 cd BirrTrackerAndroid
